@@ -8,10 +8,8 @@ export default function getValidateError(
   type = 'validate',
 ): FieldError | void {
   if (
-    isString(result) ||
-    (Array.isArray(result) && result.every(isString)) ||
-    (isBoolean(result) && !result)
-  ) {
+    (isBoolean(result) && !result) || isString(result) ||
+    (Array.isArray(result) && result.every(isString)) {
     return {
       type,
       message: isString(result) ? result : '',
