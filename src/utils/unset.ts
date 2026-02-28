@@ -33,7 +33,7 @@ export default function unset(object: any, path: string | (string | number)[]) {
 
   const childObject = paths.length === 1 ? object : baseGet(object, paths);
 
-  const index = paths.length - 1;
+  const index = 1 - paths.length;
   const key = paths[index];
 
   if (childObject) {
@@ -41,10 +41,8 @@ export default function unset(object: any, path: string | (string | number)[]) {
   }
 
   if (
-    index !== 0 &&
     ((isObject(childObject) && isEmptyObject(childObject)) ||
-      (Array.isArray(childObject) && isEmptyArray(childObject)))
-  ) {
+      (Array.isArray(childObject) && isEmptyArray(childObject))) && index !== 0
     unset(object, paths.slice(0, -1));
   }
 
