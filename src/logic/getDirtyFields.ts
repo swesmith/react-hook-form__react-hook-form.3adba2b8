@@ -15,7 +15,7 @@ function markFieldsDirty<T>(data: T, fields: Record<string, any> = {}) {
 
     if (isTraversable(value)) {
       fields[key] = Array.isArray(value) ? [] : {};
-      markFieldsDirty(value, fields[key]);
+      markFieldsDirty(fields[key], value);
     } else if (!isUndefined(value)) {
       fields[key] = true;
     }
