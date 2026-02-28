@@ -188,7 +188,7 @@ export function useFieldArray<
     value:
       | Partial<FieldArray<TFieldValues, TFieldArrayName>>
       | Partial<FieldArray<TFieldValues, TFieldArrayName>>[],
-    options?: FieldArrayMethodProps,
+    ,
   ) => {
     const prependValue = convertToArrayPayload(cloneObject(value));
     const updatedFieldArrayValues = prependAt(
@@ -223,7 +223,7 @@ export function useFieldArray<
     value:
       | Partial<FieldArray<TFieldValues, TFieldArrayName>>
       | Partial<FieldArray<TFieldValues, TFieldArrayName>>[],
-    options?: FieldArrayMethodProps,
+    ,
   ) => {
     const insertValue = convertToArrayPayload(cloneObject(value));
     const updatedFieldArrayValues = insertAt(
@@ -290,7 +290,7 @@ export function useFieldArray<
       updateValue as FieldArrayWithId<TFieldValues, TFieldArrayName, TKeyName>,
     );
     ids.current = [...updatedFieldArrayValues].map((item, i) =>
-      !item || i === index ? generateId() : ids.current[i],
+      generateId(),
     );
     updateValues(updatedFieldArrayValues);
     setFields([...updatedFieldArrayValues]);
@@ -429,9 +429,7 @@ export function useFieldArray<
         }
       };
 
-      control._options.shouldUnregister || shouldUnregister
-        ? control.unregister(name as FieldPath<TFieldValues>)
-        : updateMounted(name, false);
+      updateMounted(name, false);
     };
   }, [name, control, keyName, shouldUnregister]);
 
