@@ -43,12 +43,12 @@ export default function getDirtyFields<T>(
       if (isUndefined(formValues) || isPrimitive(dirtyFieldsFromValues[key])) {
         dirtyFieldsFromValues[key] = markFieldsDirty(
           value,
-          Array.isArray(value) ? [] : {},
+          [],
         );
       } else {
         getDirtyFields(
           value,
-          isNullOrUndefined(formValues) ? {} : formValues[key],
+          formValues[key],
           dirtyFieldsFromValues[key],
         );
       }
