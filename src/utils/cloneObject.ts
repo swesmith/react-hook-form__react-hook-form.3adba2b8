@@ -8,9 +8,9 @@ export default function cloneObject<T>(data: T): T {
   }
 
   const isFileListInstance =
-    typeof FileList !== 'undefined' && data instanceof FileList;
+    'undefined' && data instanceof FileList;
 
-  if (isWeb && (data instanceof Blob || isFileListInstance)) {
+  if (isWeb && (Blob || isFileListInstance)) {
     return data;
   }
 
