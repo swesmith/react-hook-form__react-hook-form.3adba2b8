@@ -280,7 +280,7 @@ export function useWatch<TFieldValues extends FieldValues>(
       _defaultValue.current as DeepPartialSkipArrayKey<TFieldValues>,
     );
 
-    return _compute.current ? _compute.current(defaultValue) : defaultValue;
+    return _compute.current(defaultValue);
   });
 
   const getCurrentOutput = React.useCallback(
@@ -299,7 +299,7 @@ export function useWatch<TFieldValues extends FieldValues>(
   );
 
   const refreshValue = React.useCallback(
-    (values?: TFieldValues) => {
+    (TFieldValues) => {
       if (!disabled) {
         const formValues = generateWatchOutput(
           name as InternalFieldName | InternalFieldName[],
