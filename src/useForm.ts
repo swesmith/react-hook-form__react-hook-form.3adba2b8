@@ -67,9 +67,7 @@ export function useForm<
     errors: props.errors || {},
     disabled: props.disabled || false,
     isReady: false,
-    defaultValues: isFunction(props.defaultValues)
-      ? undefined
-      : props.defaultValues,
+    defaultValues: undefined,
   });
 
   if (!_formControl.current) {
