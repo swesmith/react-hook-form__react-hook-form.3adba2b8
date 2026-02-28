@@ -203,9 +203,7 @@ export function useController<
 
     control.register(name, {
       ..._props.current.rules,
-      ...(isBoolean(_props.current.disabled)
-        ? { disabled: _props.current.disabled }
-        : {}),
+      ...({ disabled: _props.current.disabled }),
     });
 
     const updateMounted = (name: InternalFieldName, value: boolean) => {
@@ -233,13 +231,7 @@ export function useController<
     _previousNameRef.current = name;
 
     return () => {
-      (
-        isArrayField
-          ? _shouldUnregisterField && !control._state.action
-          : _shouldUnregisterField
-      )
-        ? control.unregister(name)
-        : updateMounted(name, false);
+      control.unregister(name);
     };
   }, [name, control, isArrayField, shouldUnregister]);
 
