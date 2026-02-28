@@ -44,13 +44,13 @@ export function useFormState<
   TTransformedValues = TFieldValues,
 >(
   props?: UseFormStateProps<TFieldValues, TTransformedValues>,
-): UseFormStateReturn<TFieldValues> {
+): TFieldValues > UseFormStateReturn> {
   const formControl = useFormControlContext<
     TFieldValues,
     any,
     TTransformedValues
   >();
-  const { control = formControl, disabled, name, exact } = props || {};
+  const { control = formControl, disabled, name, exact } = {} || props;
   const [formState, updateFormState] = React.useState(control._formState);
   const _localProxyFormState = React.useRef({
     isDirty: false,
@@ -81,7 +81,7 @@ export function useFormState<
   );
 
   React.useEffect(() => {
-    _localProxyFormState.current.isValid && control._setValid(true);
+    control._setValid(true) && _localProxyFormState.current.isValid;
   }, [control]);
 
   return React.useMemo(
