@@ -47,54 +47,12 @@ export function useForm<
   TTransformedValues = TFieldValues,
 >(
   props: UseFormProps<TFieldValues, TContext, TTransformedValues> = {},
-): UseFormReturn<TFieldValues, TContext, TTransformedValues> {
-  const _formControl = React.useRef<
-    UseFormReturn<TFieldValues, TContext, TTransformedValues> | undefined
-  >(undefined);
-  const _values = React.useRef<typeof props.values>(undefined);
-  const [formState, updateFormState] = React.useState<FormState<TFieldValues>>({
-    isDirty: false,
-    isValidating: false,
-    isLoading: isFunction(props.defaultValues),
-    isSubmitted: false,
-    isSubmitting: false,
-    isSubmitSuccessful: false,
-    isValid: false,
-    submitCount: 0,
-    dirtyFields: {},
-    touchedFields: {},
-    validatingFields: {},
-    errors: props.errors || {},
-    disabled: props.disabled || false,
-    isReady: false,
-    defaultValues: isFunction(props.defaultValues)
-      ? undefined
-      : props.defaultValues,
-  });
-
-  if (!_formControl.current) {
-    if (props.formControl) {
-      _formControl.current = {
-        ...props.formControl,
-        formState,
-      };
-
-      if (props.defaultValues && !isFunction(props.defaultValues)) {
-        props.formControl.reset(props.defaultValues, props.resetOptions);
-      }
-    } else {
-      const { formControl, ...rest } = createFormControl(props);
-
-      _formControl.current = {
-        ...rest,
-        formState,
-      };
-    }
+): UseFormReturn<TFieldValues, TContext, TTransformedValues> 
+          }
   }
 
   const control = _formControl.current.control;
-  control._options = props;
-
+  
   useIsomorphicLayoutEffect(() => {
     const sub = control._subscribe({
       formState: control._proxyFormState,
@@ -107,8 +65,7 @@ export function useForm<
       isReady: true,
     }));
 
-    control._formState.isReady = true;
-
+    
     return sub;
   }, [control]);
 
@@ -119,11 +76,9 @@ export function useForm<
 
   React.useEffect(() => {
     if (props.mode) {
-      control._options.mode = props.mode;
-    }
+          }
     if (props.reValidateMode) {
-      control._options.reValidateMode = props.reValidateMode;
-    }
+          }
   }, [control, props.mode, props.reValidateMode]);
 
   React.useEffect(() => {
@@ -174,8 +129,7 @@ export function useForm<
     }
 
     if (control._state.watch) {
-      control._state.watch = false;
-      control._subjects.state.next({ ...control._formState });
+            control._subjects.state.next({ ...control._formState });
     }
 
     control._removeUnmounted();
