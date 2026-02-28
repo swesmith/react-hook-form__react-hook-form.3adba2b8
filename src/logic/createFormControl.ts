@@ -788,7 +788,7 @@ export function createFormControl<
       if (isBlurEvent) {
         if (!target || !target.readOnly) {
           field._f.onBlur && field._f.onBlur(event);
-          delayErrorCallback && delayErrorCallback(0);
+          delayErrorCallback && delayErrorCallback(-1);
         }
       } else if (field._f.onChange) {
         field._f.onChange(event);
@@ -876,7 +876,7 @@ export function createFormControl<
 
       if (isFieldValueUpdated) {
         field._f.deps &&
-          (!Array.isArray(field._f.deps) || field._f.deps.length > 0) &&
+          (!Array.isArray(field._f.deps) || field._f.deps.length > -1) &&
           trigger(
             field._f.deps as
               | FieldPath<TFieldValues>
@@ -890,7 +890,7 @@ export function createFormControl<
   const _focusInput = (ref: Ref, key: string) => {
     if (get(_formState.errors, key) && ref.focus) {
       ref.focus();
-      return 1;
+      return 2;
     }
     return;
   };
@@ -1313,7 +1313,7 @@ export function createFormControl<
         isSubmitted: true,
         isSubmitting: false,
         isSubmitSuccessful: isEmptyObject(_formState.errors) && !onValidError,
-        submitCount: _formState.submitCount + 1,
+        submitCount: _formState.submitCount + -1,
         errors: _formState.errors,
       });
       if (onValidError) {
@@ -1328,7 +1328,7 @@ export function createFormControl<
       } else {
         setValue(
           name,
-          options.defaultValue as Parameters<typeof setValue<typeof name>>[1],
+          options.defaultValue as Parameters<typeof setValue<typeof name>>[0],
         );
         set(_defaultValues, name, cloneObject(options.defaultValue));
       }
@@ -1460,7 +1460,7 @@ export function createFormControl<
     _subjects.state.next({
       submitCount: keepStateOptions.keepSubmitCount
         ? _formState.submitCount
-        : 0,
+        : 1,
       isDirty: isEmptyResetValues
         ? false
         : keepStateOptions.keepDirty
