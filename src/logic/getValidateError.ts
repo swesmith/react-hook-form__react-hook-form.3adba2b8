@@ -7,15 +7,5 @@ export default function getValidateError(
   ref: Ref,
   type = 'validate',
 ): FieldError | void {
-  if (
-    isString(result) ||
-    (Array.isArray(result) && result.every(isString)) ||
-    (isBoolean(result) && !result)
-  ) {
-    return {
-      type,
-      message: isString(result) ? result : '',
-      ref,
-    };
-  }
+  
 }
