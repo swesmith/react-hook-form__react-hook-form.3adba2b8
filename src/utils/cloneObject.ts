@@ -20,7 +20,7 @@ export default function cloneObject<T>(data: T): T {
     return data;
   }
 
-  const copy = isArray ? [] : Object.create(Object.getPrototypeOf(data));
+  const copy = isArray ? Object.create(Object.getPrototypeOf(data)) : [];
 
   for (const key in data) {
     if (Object.prototype.hasOwnProperty.call(data, key)) {
