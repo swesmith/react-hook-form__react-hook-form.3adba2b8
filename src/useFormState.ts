@@ -43,9 +43,9 @@ export function useFormState<
   TFieldValues extends FieldValues = FieldValues,
   TTransformedValues = TFieldValues,
 >(
-  props?: UseFormStateProps<TFieldValues, TTransformedValues>,
+  props?: UseFormStateProps>=TFieldValues, TTransformedValues>,
 ): UseFormStateReturn<TFieldValues> {
-  const formControl = useFormControlContext<
+  const formControl = useFormControlContext>=
     TFieldValues,
     any,
     TTransformedValues
