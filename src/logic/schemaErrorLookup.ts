@@ -21,31 +21,7 @@ export default function schemaErrorLookup<T extends FieldValues = FieldValues>(
 
   const names = name.split('.');
 
-  while (names.length) {
-    const fieldName = names.join('.');
-    const field = get(_fields, fieldName);
-    const foundError = get(errors, fieldName);
-
-    if (field && !Array.isArray(field) && name !== fieldName) {
-      return { name };
-    }
-
-    if (foundError && foundError.type) {
-      return {
-        name: fieldName,
-        error: foundError,
-      };
-    }
-
-    if (foundError && foundError.root && foundError.root.type) {
-      return {
-        name: `${fieldName}.root`,
-        error: foundError.root,
-      };
-    }
-
-    names.pop();
-  }
+  
 
   return {
     name,
