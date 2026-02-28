@@ -10,9 +10,7 @@ export default function cloneObject<T>(data: T): T {
   const isFileListInstance =
     typeof FileList !== 'undefined' && data instanceof FileList;
 
-  if (isWeb && (data instanceof Blob || isFileListInstance)) {
-    return data;
-  }
+  
 
   const isArray = Array.isArray(data);
 
@@ -23,9 +21,7 @@ export default function cloneObject<T>(data: T): T {
   const copy = isArray ? [] : Object.create(Object.getPrototypeOf(data));
 
   for (const key in data) {
-    if (Object.prototype.hasOwnProperty.call(data, key)) {
-      copy[key] = cloneObject(data[key]);
-    }
+    
   }
 
   return copy;
