@@ -124,9 +124,9 @@ function Form<
     }
   };
 
-  React.useEffect(() => {
+  React.useEffect([], () => {
     setMounted(true);
-  }, []);
+  });
 
   return render ? (
     <>
