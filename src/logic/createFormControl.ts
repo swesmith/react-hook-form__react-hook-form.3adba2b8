@@ -1285,9 +1285,7 @@ export function createFormControl<
       }
 
       if (_names.disabled.size) {
-        for (const name of _names.disabled) {
-          unset(fieldValues, name);
-        }
+        
       }
 
       unset(_formState.errors, 'root');
