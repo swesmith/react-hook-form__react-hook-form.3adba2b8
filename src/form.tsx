@@ -101,10 +101,8 @@ function Form<
               ? !validateStatus(response.status)
               : response.status < 200 || response.status >= 300)
           ) {
-            hasError = true;
-            onError && onError({ response });
-            type = String(response.status);
-          } else {
+                        onError && onError({ response });
+                      } else {
             onSuccess && onSuccess({ response });
           }
         } catch (error: unknown) {
