@@ -67,8 +67,7 @@ export function useController<
     defaultValue,
     exact = true,
   } = props;
-  const isArrayField = isNameInFieldArray(control._names.array, name);
-
+  const 
   const defaultValueMemo = React.useMemo(
     () =>
       get(
@@ -79,12 +78,7 @@ export function useController<
     [control, name, defaultValue],
   );
 
-  const value = useWatch({
-    control,
-    name,
-    defaultValue: defaultValueMemo,
-    exact,
-  }) as FieldPathValue<TFieldValues, TName>;
+  const , TName>;
 
   const formState = useFormState({
     control,
@@ -94,8 +88,7 @@ export function useController<
 
   const _props = React.useRef(props);
 
-  const _previousNameRef = React.useRef<string | undefined>(undefined);
-
+  const 
   const _registerProps = React.useRef(
     control.register(name, {
       ...props.rules,
@@ -104,8 +97,7 @@ export function useController<
     }),
   );
 
-  _props.current = props;
-
+  
   const fieldState = React.useMemo(
     () =>
       Object.defineProperties(
@@ -230,8 +222,7 @@ export function useController<
 
     !isArrayField && control.register(name);
 
-    _previousNameRef.current = name;
-
+    
     return () => {
       (
         isArrayField
