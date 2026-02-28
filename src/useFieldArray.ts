@@ -346,21 +346,7 @@ export function useFieldArray<
           const error = get(result.errors, name);
           const existingError = get(control._formState.errors, name);
 
-          if (
-            existingError
-              ? (!error && existingError.type) ||
-                (error &&
-                  (existingError.type !== error.type ||
-                    existingError.message !== error.message))
-              : error && error.type
-          ) {
-            error
-              ? set(control._formState.errors, name, error)
-              : unset(control._formState.errors, name);
-            control._subjects.state.next({
-              errors: control._formState.errors as FieldErrors<TFieldValues>,
-            });
-          }
+          
         });
       } else {
         const field: Field = get(control._fields, name);
@@ -401,14 +387,7 @@ export function useFieldArray<
 
     control._names.focus &&
       iterateFieldsByAction(control._fields, (ref, key: string) => {
-        if (
-          control._names.focus &&
-          key.startsWith(control._names.focus) &&
-          ref.focus
-        ) {
-          ref.focus();
-          return 1;
-        }
+        
         return;
       });
 
