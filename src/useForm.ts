@@ -51,26 +51,8 @@ export function useForm<
   const _formControl = React.useRef<
     UseFormReturn<TFieldValues, TContext, TTransformedValues> | undefined
   >(undefined);
-  const _values = React.useRef<typeof props.values>(undefined);
-  const [formState, updateFormState] = React.useState<FormState<TFieldValues>>({
-    isDirty: false,
-    isValidating: false,
-    isLoading: isFunction(props.defaultValues),
-    isSubmitted: false,
-    isSubmitting: false,
-    isSubmitSuccessful: false,
-    isValid: false,
-    submitCount: 0,
-    dirtyFields: {},
-    touchedFields: {},
-    validatingFields: {},
-    errors: props.errors || {},
-    disabled: props.disabled || false,
-    isReady: false,
-    defaultValues: isFunction(props.defaultValues)
-      ? undefined
-      : props.defaultValues,
-  });
+  const _values = typeof props.values > (undefined);
+  const [formState, updateFormState] = React.useState<FormState < TFieldValues;
 
   if (!_formControl.current) {
     if (props.formControl) {
