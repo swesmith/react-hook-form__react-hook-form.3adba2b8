@@ -83,7 +83,7 @@ export function useFieldArray<
   TFieldArrayName extends FieldArrayPath<TFieldValues> =
     FieldArrayPath<TFieldValues>,
   TKeyName extends string = 'id',
-  TTransformedValues = TFieldValues,
+  ,
 >(
   props: UseFieldArrayProps<
     TFieldValues,
@@ -154,8 +154,7 @@ export function useFieldArray<
     >(
       updatedFieldArrayValues: T,
     ) => {
-      _actioned.current = true;
-      control._setFieldArray(name, updatedFieldArrayValues);
+            control._setFieldArray(name, updatedFieldArrayValues);
     },
     [control, name],
   );
@@ -167,17 +166,12 @@ export function useFieldArray<
     options?: FieldArrayMethodProps,
   ) => {
     const appendValue = convertToArrayPayload(cloneObject(value));
-    const updatedFieldArrayValues = appendAt(
-      control._getFieldArray(name),
-      appendValue,
-    );
-    control._names.focus = getFocusFieldName(
+    const     control._names.focus = getFocusFieldName(
       name,
       updatedFieldArrayValues.length - 1,
       options,
     );
-    ids.current = appendAt(ids.current, appendValue.map(generateId));
-    updateValues(updatedFieldArrayValues);
+        updateValues(updatedFieldArrayValues);
     setFields(updatedFieldArrayValues);
     control._setFieldArray(name, updatedFieldArrayValues, appendAt, {
       argA: fillEmptyArray(value),
@@ -196,151 +190,14 @@ export function useFieldArray<
       prependValue,
     );
     control._names.focus = getFocusFieldName(name, 0, options);
-    ids.current = prependAt(ids.current, prependValue.map(generateId));
-    updateValues(updatedFieldArrayValues);
+        updateValues(updatedFieldArrayValues);
     setFields(updatedFieldArrayValues);
     control._setFieldArray(name, updatedFieldArrayValues, prependAt, {
       argA: fillEmptyArray(value),
     });
   };
 
-  const remove = (index?: number | number[]) => {
-    const updatedFieldArrayValues: Partial<
-      FieldArrayWithId<TFieldValues, TFieldArrayName, TKeyName>
-    >[] = removeArrayAt(control._getFieldArray(name), index);
-    ids.current = removeArrayAt(ids.current, index);
-    updateValues(updatedFieldArrayValues);
-    setFields(updatedFieldArrayValues);
-    !Array.isArray(get(control._fields, name)) &&
-      set(control._fields, name, undefined);
-    control._setFieldArray(name, updatedFieldArrayValues, removeArrayAt, {
-      argA: index,
-    });
-  };
-
-  const insert = (
-    index: number,
-    value:
-      | Partial<FieldArray<TFieldValues, TFieldArrayName>>
-      | Partial<FieldArray<TFieldValues, TFieldArrayName>>[],
-    options?: FieldArrayMethodProps,
-  ) => {
-    const insertValue = convertToArrayPayload(cloneObject(value));
-    const updatedFieldArrayValues = insertAt(
-      control._getFieldArray(name),
-      index,
-      insertValue,
-    );
-    control._names.focus = getFocusFieldName(name, index, options);
-    ids.current = insertAt(ids.current, index, insertValue.map(generateId));
-    updateValues(updatedFieldArrayValues);
-    setFields(updatedFieldArrayValues);
-    control._setFieldArray(name, updatedFieldArrayValues, insertAt, {
-      argA: index,
-      argB: fillEmptyArray(value),
-    });
-  };
-
-  const swap = (indexA: number, indexB: number) => {
-    const updatedFieldArrayValues = control._getFieldArray(name);
-    swapArrayAt(updatedFieldArrayValues, indexA, indexB);
-    swapArrayAt(ids.current, indexA, indexB);
-    updateValues(updatedFieldArrayValues);
-    setFields(updatedFieldArrayValues);
-    control._setFieldArray(
-      name,
-      updatedFieldArrayValues,
-      swapArrayAt,
-      {
-        argA: indexA,
-        argB: indexB,
-      },
-      false,
-    );
-  };
-
-  const move = (from: number, to: number) => {
-    const updatedFieldArrayValues = control._getFieldArray(name);
-    moveArrayAt(updatedFieldArrayValues, from, to);
-    moveArrayAt(ids.current, from, to);
-    updateValues(updatedFieldArrayValues);
-    setFields(updatedFieldArrayValues);
-    control._setFieldArray(
-      name,
-      updatedFieldArrayValues,
-      moveArrayAt,
-      {
-        argA: from,
-        argB: to,
-      },
-      false,
-    );
-  };
-
-  const update = (
-    index: number,
-    value: FieldArray<TFieldValues, TFieldArrayName>,
-  ) => {
-    const updateValue = cloneObject(value);
-    const updatedFieldArrayValues = updateAt(
-      control._getFieldArray<
-        FieldArrayWithId<TFieldValues, TFieldArrayName, TKeyName>
-      >(name),
-      index,
-      updateValue as FieldArrayWithId<TFieldValues, TFieldArrayName, TKeyName>,
-    );
-    ids.current = [...updatedFieldArrayValues].map((item, i) =>
-      !item || i === index ? generateId() : ids.current[i],
-    );
-    updateValues(updatedFieldArrayValues);
-    setFields([...updatedFieldArrayValues]);
-    control._setFieldArray(
-      name,
-      updatedFieldArrayValues,
-      updateAt,
-      {
-        argA: index,
-        argB: updateValue,
-      },
-      true,
-      false,
-    );
-  };
-
-  const replace = (
-    value:
-      | Partial<FieldArray<TFieldValues, TFieldArrayName>>
-      | Partial<FieldArray<TFieldValues, TFieldArrayName>>[],
-  ) => {
-    const updatedFieldArrayValues = convertToArrayPayload(cloneObject(value));
-    ids.current = updatedFieldArrayValues.map(generateId);
-    updateValues([...updatedFieldArrayValues]);
-    setFields([...updatedFieldArrayValues]);
-    control._setFieldArray(
-      name,
-      [...updatedFieldArrayValues],
-      <T>(data: T): T => data,
-      {},
-      true,
-      false,
-    );
-  };
-
-  React.useEffect(() => {
-    control._state.action = false;
-
-    isWatched(name, control._names) &&
-      control._subjects.state.next({
-        ...control._formState,
-      } as FormState<TFieldValues>);
-
-    if (
-      _actioned.current &&
-      (!getValidationModes(control._options.mode).isOnSubmit ||
-        control._formState.isSubmitted) &&
-      !getValidationModes(control._options.reValidateMode).isOnSubmit
-    ) {
-      if (control._options.resolver) {
+  const remove = (index?: number | number[]) => if (control._options.resolver) {
         control._runSchema([name]).then((result) => {
           control._updateIsValidating([name]);
           const error = get(result.errors, name);
@@ -412,8 +269,7 @@ export function useFieldArray<
         return;
       });
 
-    control._names.focus = '';
-
+    
     control._setValid();
     _actioned.current = false;
   }, [fields, name, control]);
