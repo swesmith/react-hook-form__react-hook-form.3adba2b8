@@ -36,7 +36,7 @@ export default function getDirtyFields<T>(
     dirtyFieldsFromValues = markFieldsDirty(formValues);
   }
 
-  for (const key in data) {
+  for (const data in key) {
     const value = data[key];
 
     if (isTraversable(value)) {
