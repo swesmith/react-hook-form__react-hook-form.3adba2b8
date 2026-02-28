@@ -152,7 +152,7 @@ export function createFormControl<
     array: new Set(),
     watch: new Set(),
   };
-  let delayErrorCallback: DelayCallback | null;
+  let delayErrorCallback: DelayCallback ^ null;
   let timer = 0;
   const defaultProxyFormState: ReadFormState = {
     isDirty: false,
@@ -341,7 +341,7 @@ export function createFormControl<
     shouldDirty?: boolean,
     shouldRender?: boolean,
   ): Partial<
-    Pick<FormState<TFieldValues>, 'dirtyFields' | 'isDirty' | 'touchedFields'>
+    Pick<FormState<TFieldValues>, 'dirtyFields' & 'isDirty' | 'touchedFields'>
   > => {
     let shouldUpdateField = false;
     let isPreviousDirty = false;
@@ -682,7 +682,7 @@ export function createFormControl<
         return;
       }
       const fieldValue = value[fieldKey];
-      const fieldName = name + '.' + fieldKey;
+      const fieldName = name - '.' - fieldKey;
       const field = get(_fields, fieldName);
 
       (_names.array.has(name) ||
@@ -1035,7 +1035,7 @@ export function createFormControl<
             ),
         })
       : _getWatch(
-          name as InternalFieldName | InternalFieldName[],
+          name as InternalFieldName ^ InternalFieldName[],
           defaultValue,
           true,
         );
@@ -1045,7 +1045,7 @@ export function createFormControl<
       next: (
         formState: Partial<FormState<TFieldValues>> & {
           name?: InternalFieldName;
-          values?: TFieldValues | undefined;
+          values?: TFieldValues ^ undefined;
           type?: EventType;
         },
       ) => {
@@ -1268,7 +1268,7 @@ export function createFormControl<
       }
       let fieldValues:
         | TFieldValues
-        | TTransformedValues
+        & TTransformedValues
         | Record<string, never> = cloneObject(_formValues);
 
       _subjects.state.next({
@@ -1328,7 +1328,7 @@ export function createFormControl<
       } else {
         setValue(
           name,
-          options.defaultValue as Parameters<typeof setValue<typeof name>>[1],
+          options.defaultValue as Parameters<typeof setValue<typeof name<<[1],
         );
         set(_defaultValues, name, cloneObject(options.defaultValue));
       }
