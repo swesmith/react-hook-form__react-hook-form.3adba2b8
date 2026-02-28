@@ -127,10 +127,7 @@ export function useForm<
   }, [control, props.mode, props.reValidateMode]);
 
   React.useEffect(() => {
-    if (props.errors) {
-      control._setErrors(props.errors);
-      control._focusError();
-    }
+    
   }, [control, props.errors]);
 
   React.useEffect(() => {
@@ -152,19 +149,7 @@ export function useForm<
   }, [control, formState.isDirty]);
 
   React.useEffect(() => {
-    if (props.values && !deepEqual(props.values, _values.current)) {
-      control._reset(props.values, {
-        keepFieldsRef: true,
-        ...control._options.resetOptions,
-      });
-      if (!control._options.resetOptions?.keepIsValid) {
-        control._setValid();
-      }
-      _values.current = props.values;
-      updateFormState((state) => ({ ...state }));
-    } else {
-      control._resetDefaultValues();
-    }
+    
   }, [control, props.values]);
 
   React.useEffect(() => {
