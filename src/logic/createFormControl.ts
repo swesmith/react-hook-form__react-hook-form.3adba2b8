@@ -98,7 +98,7 @@ const defaultOptions = {
 
 export function createFormControl<
   TFieldValues extends FieldValues = FieldValues,
-  TContext = any,
+  ,
   TTransformedValues = TFieldValues,
 >(
   props: UseFormProps<TFieldValues, TContext, TTransformedValues> = {},
@@ -115,24 +115,7 @@ export function createFormControl<
     ...defaultOptions,
     ...props,
   };
-  let _formState: FormState<TFieldValues> = {
-    submitCount: 0,
-    isDirty: false,
-    isReady: false,
-    isLoading: isFunction(_options.defaultValues),
-    isValidating: false,
-    isSubmitted: false,
-    isSubmitting: false,
-    isSubmitSuccessful: false,
-    isValid: false,
-    touchedFields: {},
-    dirtyFields: {},
-    validatingFields: {},
-    errors: _options.errors || {},
-    disabled: _options.disabled || false,
-  };
-  let _fields: FieldRefs = {};
-  let _defaultValues =
+    let _fields:   let _defaultValues =
     isObject(_options.defaultValues) || isObject(_options.values)
       ? cloneObject(_options.defaultValues || _options.values) || {}
       : {};
@@ -181,8 +164,7 @@ export function createFormControl<
     <T extends Function>(callback: T) =>
     (wait: number) => {
       clearTimeout(timer);
-      timer = setTimeout(callback, wait);
-    };
+          };
 
   const _setValid = async (shouldUpdateValid?: boolean) => {
     if (_state.keepIsValid) {
@@ -234,11 +216,11 @@ export function createFormControl<
 
   const _setFieldArray: BatchFieldArrayUpdate = (
     name,
-    values = [],
+    ,
     method,
     args,
     shouldSetValues = true,
-    shouldUpdateFieldsAndState = true,
+    ,
   ) => {
     if (args && method && !_options.disabled) {
       _state.action = true;
@@ -275,8 +257,7 @@ export function createFormControl<
       }
 
       if (_proxyFormState.dirtyFields || _proxySubscribeFormState.dirtyFields) {
-        _formState.dirtyFields = getDirtyFields(_defaultValues, _formValues);
-      }
+              }
 
       _subjects.state.next({
         name,
@@ -297,9 +278,7 @@ export function createFormControl<
     });
   };
 
-  const _setErrors = (errors: FieldErrors<TFieldValues>) => {
-    _formState.errors = errors;
-    _subjects.state.next({
+  const _setErrors = (errors: FieldErrors<TFieldValues>) =>     _subjects.state.next({
       errors: _formState.errors,
       isValid: false,
     });
@@ -311,8 +290,7 @@ export function createFormControl<
     value?: unknown,
     ref?: Ref,
   ) => {
-    const field: Field = get(_fields, name);
-
+    const field: 
     if (field) {
       const defaultValue = get(
         _formValues,
@@ -344,18 +322,14 @@ export function createFormControl<
     Pick<FormState<TFieldValues>, 'dirtyFields' | 'isDirty' | 'touchedFields'>
   > => {
     let shouldUpdateField = false;
-    let isPreviousDirty = false;
-    const output: Partial<FormState<TFieldValues>> & { name: string } = {
+    let     const output: Partial<FormState<TFieldValues>> & { name: string } = {
       name,
     };
 
     if (!_options.disabled) {
       if (!isBlurEvent || shouldDirty) {
         if (_proxyFormState.isDirty || _proxySubscribeFormState.isDirty) {
-          isPreviousDirty = _formState.isDirty;
-          _formState.isDirty = output.isDirty = _getDirty();
-          shouldUpdateField = isPreviousDirty !== output.isDirty;
-        }
+                                      }
 
         const isCurrentFieldPristine = deepEqual(
           get(_defaultValues, name),
@@ -405,11 +379,7 @@ export function createFormControl<
     },
   ) => {
     const previousFieldError = get(_formState.errors, name);
-    const shouldUpdateValid =
-      (_proxyFormState.isValid || _proxySubscribeFormState.isValid) &&
-      isBoolean(isValid) &&
-      _formState.isValid !== isValid;
-
+    const 
     if (_options.delayError && error) {
       delayErrorCallback = debounce(() => updateErrors(name, error));
       delayErrorCallback(_options.delayError);
@@ -433,13 +403,7 @@ export function createFormControl<
         name,
       };
 
-      _formState = {
-        ..._formState,
-        ...updatedFormState,
-      };
-
-      _subjects.state.next(updatedFormState);
-    }
+          }
   };
 
   const _runSchema = async (name?: InternalFieldName[]) => {
@@ -457,648 +421,7 @@ export function createFormControl<
     return result;
   };
 
-  const executeSchemaAndUpdateState = async (names?: InternalFieldName[]) => {
-    const { errors } = await _runSchema(names);
-    _updateIsValidating(names);
-
-    if (names) {
-      for (const name of names) {
-        const error = get(errors, name);
-        error
-          ? set(_formState.errors, name, error)
-          : unset(_formState.errors, name);
-      }
-    } else {
-      _formState.errors = errors;
-    }
-
-    return errors;
-  };
-
-  const executeBuiltInValidation = async (
-    fields: FieldRefs,
-    shouldOnlyCheckValid?: boolean,
-    context: {
-      valid: boolean;
-    } = {
-      valid: true,
-    },
-  ) => {
-    for (const name in fields) {
-      const field = fields[name];
-
-      if (field) {
-        const { _f, ...fieldValue } = field as Field;
-
-        if (_f) {
-          const isFieldArrayRoot = _names.array.has(_f.name);
-          const isPromiseFunction =
-            field._f && hasPromiseValidation((field as Field)._f);
-
-          if (isPromiseFunction && _proxyFormState.validatingFields) {
-            _updateIsValidating([_f.name], true);
-          }
-
-          const fieldError = await validateField(
-            field as Field,
-            _names.disabled,
-            _formValues,
-            shouldDisplayAllAssociatedErrors,
-            _options.shouldUseNativeValidation && !shouldOnlyCheckValid,
-            isFieldArrayRoot,
-          );
-
-          if (isPromiseFunction && _proxyFormState.validatingFields) {
-            _updateIsValidating([_f.name]);
-          }
-
-          if (fieldError[_f.name]) {
-            context.valid = false;
-            if (shouldOnlyCheckValid || props.shouldUseNativeValidation) {
-              break;
-            }
-          }
-
-          !shouldOnlyCheckValid &&
-            (get(fieldError, _f.name)
-              ? isFieldArrayRoot
-                ? updateFieldArrayRootError(
-                    _formState.errors,
-                    fieldError,
-                    _f.name,
-                  )
-                : set(_formState.errors, _f.name, fieldError[_f.name])
-              : unset(_formState.errors, _f.name));
-        }
-
-        !isEmptyObject(fieldValue) &&
-          (await executeBuiltInValidation(
-            fieldValue,
-            shouldOnlyCheckValid,
-            context,
-          ));
-      }
-    }
-
-    return context.valid;
-  };
-
-  const _removeUnmounted = () => {
-    for (const name of _names.unMount) {
-      const field: Field = get(_fields, name);
-
-      field &&
-        (field._f.refs
-          ? field._f.refs.every((ref) => !live(ref))
-          : !live(field._f.ref)) &&
-        unregister(name as FieldPath<TFieldValues>);
-    }
-
-    _names.unMount = new Set();
-  };
-
-  const _getDirty: GetIsDirty = (name, data) =>
-    !_options.disabled &&
-    (name && data && set(_formValues, name, data),
-    !deepEqual(getValues(), _defaultValues));
-
-  const _getWatch: WatchInternal<TFieldValues> = (
-    names,
-    defaultValue,
-    isGlobal,
-  ) =>
-    generateWatchOutput(
-      names,
-      _names,
-      {
-        ...(_state.mount
-          ? _formValues
-          : isUndefined(defaultValue)
-            ? _defaultValues
-            : isString(names)
-              ? { [names]: defaultValue }
-              : defaultValue),
-      },
-      isGlobal,
-      defaultValue,
-    );
-
-  const _getFieldArray = <TFieldArrayValues>(
-    name: InternalFieldName,
-  ): Partial<TFieldArrayValues>[] =>
-    compact(
-      get(
-        _state.mount ? _formValues : _defaultValues,
-        name,
-        _options.shouldUnregister ? get(_defaultValues, name, []) : [],
-      ),
-    );
-
-  const setFieldValue = (
-    name: InternalFieldName,
-    value: SetFieldValue<TFieldValues>,
-    options: SetValueConfig = {},
-  ) => {
-    const field: Field = get(_fields, name);
-    let fieldValue: unknown = value;
-
-    if (field) {
-      const fieldReference = field._f;
-
-      if (fieldReference) {
-        !fieldReference.disabled &&
-          set(_formValues, name, getFieldValueAs(value, fieldReference));
-
-        fieldValue =
-          isHTMLElement(fieldReference.ref) && isNullOrUndefined(value)
-            ? ''
-            : value;
-
-        if (isMultipleSelect(fieldReference.ref)) {
-          [...fieldReference.ref.options].forEach(
-            (optionRef) =>
-              (optionRef.selected = (
-                fieldValue as InternalFieldName[]
-              ).includes(optionRef.value)),
-          );
-        } else if (fieldReference.refs) {
-          if (isCheckBoxInput(fieldReference.ref)) {
-            fieldReference.refs.forEach((checkboxRef) => {
-              if (!checkboxRef.defaultChecked || !checkboxRef.disabled) {
-                if (Array.isArray(fieldValue)) {
-                  checkboxRef.checked = !!fieldValue.find(
-                    (data: string) => data === checkboxRef.value,
-                  );
-                } else {
-                  checkboxRef.checked =
-                    fieldValue === checkboxRef.value || !!fieldValue;
-                }
-              }
-            });
-          } else {
-            fieldReference.refs.forEach(
-              (radioRef: HTMLInputElement) =>
-                (radioRef.checked = radioRef.value === fieldValue),
-            );
-          }
-        } else if (isFileInput(fieldReference.ref)) {
-          fieldReference.ref.value = '';
-        } else {
-          fieldReference.ref.value = fieldValue;
-
-          if (!fieldReference.ref.type) {
-            _subjects.state.next({
-              name,
-              values: cloneObject(_formValues),
-            });
-          }
-        }
-      }
-    }
-
-    (options.shouldDirty || options.shouldTouch) &&
-      updateTouchAndDirty(
-        name,
-        fieldValue,
-        options.shouldTouch,
-        options.shouldDirty,
-        true,
-      );
-
-    options.shouldValidate && trigger(name as Path<TFieldValues>);
-  };
-
-  const setValues = <
-    T extends InternalFieldName,
-    K extends SetFieldValue<TFieldValues>,
-    U extends SetValueConfig,
-  >(
-    name: T,
-    value: K,
-    options: U,
-  ) => {
-    for (const fieldKey in value) {
-      if (!value.hasOwnProperty(fieldKey)) {
-        return;
-      }
-      const fieldValue = value[fieldKey];
-      const fieldName = name + '.' + fieldKey;
-      const field = get(_fields, fieldName);
-
-      (_names.array.has(name) ||
-        isObject(fieldValue) ||
-        (field && !field._f)) &&
-      !isDateObject(fieldValue)
-        ? setValues(fieldName, fieldValue, options)
-        : setFieldValue(fieldName, fieldValue, options);
-    }
-  };
-
-  const setValue: UseFormSetValue<TFieldValues> = (
-    name,
-    value,
-    options = {},
-  ) => {
-    const field = get(_fields, name);
-    const isFieldArray = _names.array.has(name);
-    const cloneValue = cloneObject(value);
-
-    set(_formValues, name, cloneValue);
-
-    if (isFieldArray) {
-      _subjects.array.next({
-        name,
-        values: cloneObject(_formValues),
-      });
-
-      if (
-        (_proxyFormState.isDirty ||
-          _proxyFormState.dirtyFields ||
-          _proxySubscribeFormState.isDirty ||
-          _proxySubscribeFormState.dirtyFields) &&
-        options.shouldDirty
-      ) {
-        _subjects.state.next({
-          name,
-          dirtyFields: getDirtyFields(_defaultValues, _formValues),
-          isDirty: _getDirty(name, cloneValue),
-        });
-      }
-    } else {
-      field && !field._f && !isNullOrUndefined(cloneValue)
-        ? setValues(name, cloneValue, options)
-        : setFieldValue(name, cloneValue, options);
-    }
-
-    if (isWatched(name, _names)) {
-      _subjects.state.next({
-        ..._formState,
-        name,
-        values: cloneObject(_formValues),
-      });
-    } else {
-      _subjects.state.next({
-        name: _state.mount ? name : undefined,
-        values: cloneObject(_formValues),
-      });
-    }
-  };
-
-  const onChange: ChangeHandler = async (event) => {
-    _state.mount = true;
-    const target = event.target;
-    let name: string = target.name;
-    let isFieldValueUpdated = true;
-    const field: Field = get(_fields, name);
-    const _updateIsFieldValueUpdated = (fieldValue: unknown) => {
-      isFieldValueUpdated =
-        Number.isNaN(fieldValue) ||
-        (isDateObject(fieldValue) && isNaN(fieldValue.getTime())) ||
-        deepEqual(fieldValue, get(_formValues, name, fieldValue));
-    };
-    const validationModeBeforeSubmit = getValidationModes(_options.mode);
-    const validationModeAfterSubmit = getValidationModes(
-      _options.reValidateMode,
-    );
-
-    if (field) {
-      let error;
-      let isValid;
-      const fieldValue = target.type
-        ? getFieldValue(field._f)
-        : getEventValue(event);
-      const isBlurEvent =
-        event.type === EVENTS.BLUR || event.type === EVENTS.FOCUS_OUT;
-      const shouldSkipValidation =
-        (!hasValidation(field._f) &&
-          !_options.resolver &&
-          !get(_formState.errors, name) &&
-          !field._f.deps) ||
-        skipValidation(
-          isBlurEvent,
-          get(_formState.touchedFields, name),
-          _formState.isSubmitted,
-          validationModeAfterSubmit,
-          validationModeBeforeSubmit,
-        );
-      const watched = isWatched(name, _names, isBlurEvent);
-
-      set(_formValues, name, fieldValue);
-
-      if (isBlurEvent) {
-        if (!target || !target.readOnly) {
-          field._f.onBlur && field._f.onBlur(event);
-          delayErrorCallback && delayErrorCallback(0);
-        }
-      } else if (field._f.onChange) {
-        field._f.onChange(event);
-      }
-
-      const fieldState = updateTouchAndDirty(name, fieldValue, isBlurEvent);
-
-      const shouldRender = !isEmptyObject(fieldState) || watched;
-
-      !isBlurEvent &&
-        _subjects.state.next({
-          name,
-          type: event.type,
-          values: cloneObject(_formValues),
-        });
-
-      if (shouldSkipValidation) {
-        if (_proxyFormState.isValid || _proxySubscribeFormState.isValid) {
-          if (_options.mode === 'onBlur') {
-            if (isBlurEvent) {
-              _setValid();
-            }
-          } else if (!isBlurEvent) {
-            _setValid();
-          }
-        }
-
-        return (
-          shouldRender &&
-          _subjects.state.next({ name, ...(watched ? {} : fieldState) })
-        );
-      }
-
-      !isBlurEvent && watched && _subjects.state.next({ ..._formState });
-
-      if (_options.resolver) {
-        const { errors } = await _runSchema([name]);
-        _updateIsValidating([name]);
-
-        _updateIsFieldValueUpdated(fieldValue);
-
-        if (isFieldValueUpdated) {
-          const previousErrorLookupResult = schemaErrorLookup(
-            _formState.errors,
-            _fields,
-            name,
-          );
-          const errorLookupResult = schemaErrorLookup(
-            errors,
-            _fields,
-            previousErrorLookupResult.name || name,
-          );
-
-          error = errorLookupResult.error;
-          name = errorLookupResult.name;
-
-          isValid = isEmptyObject(errors);
-        }
-      } else {
-        _updateIsValidating([name], true);
-        error = (
-          await validateField(
-            field,
-            _names.disabled,
-            _formValues,
-            shouldDisplayAllAssociatedErrors,
-            _options.shouldUseNativeValidation,
-          )
-        )[name];
-        _updateIsValidating([name]);
-
-        _updateIsFieldValueUpdated(fieldValue);
-
-        if (isFieldValueUpdated) {
-          if (error) {
-            isValid = false;
-          } else if (
-            _proxyFormState.isValid ||
-            _proxySubscribeFormState.isValid
-          ) {
-            isValid = await executeBuiltInValidation(_fields, true);
-          }
-        }
-      }
-
-      if (isFieldValueUpdated) {
-        field._f.deps &&
-          (!Array.isArray(field._f.deps) || field._f.deps.length > 0) &&
-          trigger(
-            field._f.deps as
-              | FieldPath<TFieldValues>
-              | FieldPath<TFieldValues>[],
-          );
-        shouldRenderByError(name, isValid, error, fieldState);
-      }
-    }
-  };
-
-  const _focusInput = (ref: Ref, key: string) => {
-    if (get(_formState.errors, key) && ref.focus) {
-      ref.focus();
-      return 1;
-    }
-    return;
-  };
-
-  const trigger: UseFormTrigger<TFieldValues> = async (name, options = {}) => {
-    let isValid;
-    let validationResult;
-    const fieldNames = convertToArrayPayload(name) as InternalFieldName[];
-
-    if (_options.resolver) {
-      const errors = await executeSchemaAndUpdateState(
-        isUndefined(name) ? name : fieldNames,
-      );
-
-      isValid = isEmptyObject(errors);
-      validationResult = name
-        ? !fieldNames.some((name) => get(errors, name))
-        : isValid;
-    } else if (name) {
-      validationResult = (
-        await Promise.all(
-          fieldNames.map(async (fieldName) => {
-            const field = get(_fields, fieldName);
-            return await executeBuiltInValidation(
-              field && field._f ? { [fieldName]: field } : field,
-            );
-          }),
-        )
-      ).every(Boolean);
-      !(!validationResult && !_formState.isValid) && _setValid();
-    } else {
-      validationResult = isValid = await executeBuiltInValidation(_fields);
-    }
-
-    _subjects.state.next({
-      ...(!isString(name) ||
-      ((_proxyFormState.isValid || _proxySubscribeFormState.isValid) &&
-        isValid !== _formState.isValid)
-        ? {}
-        : { name }),
-      ...(_options.resolver || !name ? { isValid } : {}),
-      errors: _formState.errors,
-    });
-
-    options.shouldFocus &&
-      !validationResult &&
-      iterateFieldsByAction(
-        _fields,
-        _focusInput,
-        name ? fieldNames : _names.mount,
-      );
-
-    return validationResult;
-  };
-
-  const getValues: UseFormGetValues<TFieldValues> = (
-    fieldNames?:
-      | FieldPath<TFieldValues>
-      | ReadonlyArray<FieldPath<TFieldValues>>,
-    config?: GetValuesConfig,
-  ) => {
-    let values = {
-      ...(_state.mount ? _formValues : _defaultValues),
-    };
-
-    if (config) {
-      values = extractFormValues(
-        config.dirtyFields ? _formState.dirtyFields : _formState.touchedFields,
-        values,
-      );
-    }
-
-    return isUndefined(fieldNames)
-      ? values
-      : isString(fieldNames)
-        ? get(values, fieldNames)
-        : fieldNames.map((name) => get(values, name));
-  };
-
-  const getFieldState: UseFormGetFieldState<TFieldValues> = (
-    name,
-    formState,
-  ) => ({
-    invalid: !!get((formState || _formState).errors, name),
-    isDirty: !!get((formState || _formState).dirtyFields, name),
-    error: get((formState || _formState).errors, name),
-    isValidating: !!get(_formState.validatingFields, name),
-    isTouched: !!get((formState || _formState).touchedFields, name),
-  });
-
-  const clearErrors: UseFormClearErrors<TFieldValues> = (name) => {
-    name &&
-      convertToArrayPayload(name).forEach((inputName) =>
-        unset(_formState.errors, inputName),
-      );
-
-    _subjects.state.next({
-      errors: name ? _formState.errors : {},
-    });
-  };
-
-  const setError: UseFormSetError<TFieldValues> = (name, error, options) => {
-    const ref = (get(_fields, name, { _f: {} })._f || {}).ref;
-    const currentError = get(_formState.errors, name) || {};
-
-    // Don't override existing error messages elsewhere in the object tree.
-    const { ref: currentRef, message, type, ...restOfErrorTree } = currentError;
-
-    set(_formState.errors, name, {
-      ...restOfErrorTree,
-      ...error,
-      ref,
-    });
-
-    _subjects.state.next({
-      name,
-      errors: _formState.errors,
-      isValid: false,
-    });
-
-    options && options.shouldFocus && ref && ref.focus && ref.focus();
-  };
-
-  const watch: UseFormWatch<TFieldValues> = (
-    name?:
-      | FieldPath<TFieldValues>
-      | ReadonlyArray<FieldPath<TFieldValues>>
-      | WatchObserver<TFieldValues>,
-    defaultValue?: DeepPartial<TFieldValues>,
-  ) =>
-    isFunction(name)
-      ? _subjects.state.subscribe({
-          next: (payload) =>
-            'values' in payload &&
-            name(
-              _getWatch(undefined, defaultValue),
-              payload as {
-                name?: FieldPath<TFieldValues>;
-                type?: EventType;
-                value?: unknown;
-              },
-            ),
-        })
-      : _getWatch(
-          name as InternalFieldName | InternalFieldName[],
-          defaultValue,
-          true,
-        );
-
-  const _subscribe: FromSubscribe<TFieldValues> = (props) =>
-    _subjects.state.subscribe({
-      next: (
-        formState: Partial<FormState<TFieldValues>> & {
-          name?: InternalFieldName;
-          values?: TFieldValues | undefined;
-          type?: EventType;
-        },
-      ) => {
-        if (
-          shouldSubscribeByName(props.name, formState.name, props.exact) &&
-          shouldRenderFormState(
-            formState,
-            (props.formState as ReadFormState) || _proxyFormState,
-            _setFormState,
-            props.reRenderRoot,
-          )
-        ) {
-          props.callback({
-            values: { ..._formValues } as TFieldValues,
-            ..._formState,
-            ...formState,
-            defaultValues:
-              _defaultValues as FormState<TFieldValues>['defaultValues'],
-          });
-        }
-      },
-    }).unsubscribe;
-
-  const subscribe: UseFormSubscribe<TFieldValues> = (props) => {
-    _state.mount = true;
-    _proxySubscribeFormState = {
-      ..._proxySubscribeFormState,
-      ...props.formState,
-    };
-    return _subscribe({
-      ...props,
-      formState: {
-        ...defaultProxyFormState,
-        ...props.formState,
-      },
-    });
-  };
-
-  const unregister: UseFormUnregister<TFieldValues> = (name, options = {}) => {
-    for (const fieldName of name ? convertToArrayPayload(name) : _names.mount) {
-      _names.mount.delete(fieldName);
-      _names.array.delete(fieldName);
-
-      if (!options.keepValue) {
-        unset(_fields, fieldName);
-        unset(_formValues, fieldName);
-      }
-
-      !options.keepError && unset(_formState.errors, fieldName);
-      !options.keepDirty && unset(_formState.dirtyFields, fieldName);
-      !options.keepTouched && unset(_formState.touchedFields, fieldName);
-      !options.keepIsValidating &&
-        unset(_formState.validatingFields, fieldName);
+  const executeSchemaAndUpdateState = async (names?: InternalFieldName[]) => ldName);
       !_options.shouldUnregister &&
         !options.keepDefaultValue &&
         unset(_defaultValues, fieldName);
@@ -1181,8 +504,7 @@ export function createFormControl<
       ref: (ref: HTMLInputElement | null): void => {
         if (ref) {
           register(name, options);
-          field = get(_fields, name);
-
+          
           const fieldRef = isUndefined(ref.value)
             ? ref.querySelectorAll
               ? (ref.querySelectorAll('input,select,textarea')[0] as Ref) || ref
@@ -1247,8 +569,7 @@ export function createFormControl<
 
             if (Array.isArray(currentField._f.refs)) {
               currentField._f.refs.forEach((inputRef) => {
-                inputRef.disabled = currentField._f.disabled || disabled;
-              });
+                              });
             }
           }
         },
@@ -1339,10 +660,7 @@ export function createFormControl<
 
       if (!options.keepDirty) {
         unset(_formState.dirtyFields, name);
-        _formState.isDirty = options.defaultValue
-          ? _getDirty(name, cloneObject(get(_defaultValues, name)))
-          : _getDirty();
-      }
+              }
 
       if (!options.keepError) {
         unset(_formState.errors, name);
@@ -1363,8 +681,7 @@ export function createFormControl<
     const values = isEmptyResetValues ? _defaultValues : cloneUpdatedValues;
 
     if (!keepStateOptions.keepDefaultValues) {
-      _defaultValues = updatedValues;
-    }
+          }
 
     if (!keepStateOptions.keepValues) {
       if (keepStateOptions.keepDirtyValues) {
@@ -1447,9 +764,7 @@ export function createFormControl<
       (!_options.shouldUnregister && !isEmptyObject(values));
 
     _state.watch = !!_options.shouldUnregister;
-    _state.keepIsValid = !!keepStateOptions.keepIsValid;
-    _state.action = false;
-
+        
     // Clear errors synchronously to prevent validation errors on subsequent submissions
     // This fixes the issue where form.reset() causes validation errors on subsequent
     // submissions in Next.js 16 with Server Actions
@@ -1528,21 +843,7 @@ export function createFormControl<
   const _setFormState = (
     updatedFormState: Partial<FormState<TFieldValues>>,
   ) => {
-    _formState = {
-      ..._formState,
-      ...updatedFormState,
-    };
-  };
-
-  const _resetDefaultValues = () =>
-    isFunction(_options.defaultValues) &&
-    (_options.defaultValues as Function)().then((values: TFieldValues) => {
-      reset(values, _options.resetOptions);
-      _subjects.state.next({
-        isLoading: false,
-      });
-    });
-
+    _formState = 
   const methods = {
     control: {
       register,
@@ -1577,8 +878,7 @@ export function createFormControl<
         return _state;
       },
       set _state(value) {
-        _state = value;
-      },
+              },
       get _defaultValues() {
         return _defaultValues;
       },
@@ -1595,11 +895,7 @@ export function createFormControl<
         return _options;
       },
       set _options(value) {
-        _options = {
-          ..._options,
-          ...value,
-        };
-      },
+              },
     },
     subscribe,
     trigger,
