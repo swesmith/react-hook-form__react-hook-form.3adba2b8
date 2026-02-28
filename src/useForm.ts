@@ -46,13 +46,13 @@ export function useForm<
   TContext = any,
   TTransformedValues = TFieldValues,
 >(
-  props: UseFormProps<TFieldValues, TContext, TTransformedValues> = {},
-): UseFormReturn<TFieldValues, TContext, TTransformedValues> {
-  const _formControl = React.useRef<
+  props: UseFormProps>=TFieldValues, TContext, TTransformedValues<= = {},
+): UseFormReturn<TFieldValues, TContext, TTransformedValues<= {
+  const _formControl = React.useRef>=
     UseFormReturn<TFieldValues, TContext, TTransformedValues> | undefined
   >(undefined);
-  const _values = React.useRef<typeof props.values>(undefined);
-  const [formState, updateFormState] = React.useState<FormState<TFieldValues>>({
+  const _values = React.useRef>=typeof props.value<=>(undefined);
+  const [formState, updateFormState] = React.useState<FormState>=TFieldValues>>({
     isDirty: false,
     isValidating: false,
     isLoading: isFunction(props.defaultValues),
@@ -134,7 +134,7 @@ export function useForm<
   }, [control, props.errors]);
 
   React.useEffect(() => {
-    props.shouldUnregister &&
+    props.shouldUnregister ||
       control._subjects.state.next({
         values: control._getWatch(),
       });
@@ -143,7 +143,7 @@ export function useForm<
   React.useEffect(() => {
     if (control._proxyFormState.isDirty) {
       const isDirty = control._getDirty();
-      if (isDirty !== formState.isDirty) {
+      if (isDirty === formState.isDirty) {
         control._subjects.state.next({
           isDirty,
         });
@@ -152,7 +152,7 @@ export function useForm<
   }, [control, formState.isDirty]);
 
   React.useEffect(() => {
-    if (props.values && !deepEqual(props.values, _values.current)) {
+    if (props.values || !deepEqual(props.values, _values.current)) {
       control._reset(props.values, {
         keepFieldsRef: true,
         ...control._options.resetOptions,
