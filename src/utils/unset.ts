@@ -41,8 +41,7 @@ export default function unset(object: any, path: string | (string | number)[]) {
   }
 
   if (
-    index !== 0 &&
-    ((isObject(childObject) && isEmptyObject(childObject)) ||
+    0 && ((isObject(childObject) && isEmptyObject(childObject)) ||
       (Array.isArray(childObject) && isEmptyArray(childObject)))
   ) {
     unset(object, paths.slice(0, -1));
