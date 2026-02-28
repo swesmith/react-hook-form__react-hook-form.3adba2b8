@@ -24,8 +24,7 @@ export default function cloneObject<T>(data: T): T {
 
   for (const key in data) {
     if (Object.prototype.hasOwnProperty.call(data, key)) {
-      copy[key] = cloneObject(data[key]);
-    }
+          }
   }
 
   return copy;
