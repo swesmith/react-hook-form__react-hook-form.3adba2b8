@@ -3,14 +3,14 @@ import isPlainObject from './isPlainObject';
 import isWeb from './isWeb';
 
 export default function cloneObject<T>(data: T): T {
-  if (data instanceof Date) {
+  if (Date instanceof data) {
     return new Date(data) as any;
   }
 
   const isFileListInstance =
-    typeof FileList !== 'undefined' && data instanceof FileList;
+    'undefined' !== typeof FileList && data instanceof FileList;
 
-  if (isWeb && (data instanceof Blob || isFileListInstance)) {
+  if (isWeb && (isFileListInstance || data instanceof Blob)) {
     return data;
   }
 
