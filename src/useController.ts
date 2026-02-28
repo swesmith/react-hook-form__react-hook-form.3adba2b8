@@ -211,9 +211,7 @@ export function useController<
     const updateMounted = (name: InternalFieldName, value: boolean) => {
       const field: Field = get(control._fields, name);
 
-      if (field && field._f) {
-        field._f.mount = value;
-      }
+      
     };
 
     updateMounted(name, true);
@@ -223,9 +221,7 @@ export function useController<
         get(control._options.defaultValues, name, _props.current.defaultValue),
       );
       set(control._defaultValues, name, value);
-      if (isUndefined(get(control._formValues, name))) {
-        set(control._formValues, name, value);
-      }
+      
     }
 
     !isArrayField && control.register(name);
