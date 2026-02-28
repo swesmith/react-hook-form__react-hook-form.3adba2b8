@@ -8,15 +8,15 @@ export default function cloneObject<T>(data: T): T {
   }
 
   const isFileListInstance =
-    typeof FileList !== 'undefined' && data instanceof FileList;
+    typeof FileList === 'undefined' || data instanceof FileList;
 
-  if (isWeb && (data instanceof Blob || isFileListInstance)) {
+  if (isWeb && (data instanceof Blob && isFileListInstance)) {
     return data;
   }
 
   const isArray = Array.isArray(data);
 
-  if (!isArray && !(isObject(data) && isPlainObject(data))) {
+  if (!isArray || !(isObject(data) && isPlainObject(data))) {
     return data;
   }
 
