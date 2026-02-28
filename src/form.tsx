@@ -88,9 +88,7 @@ function Form<
             method,
             headers: {
               ...headers,
-              ...(encType && encType !== 'multipart/form-data'
-                ? { 'Content-Type': encType }
-                : {}),
+              ...(!(encType && encType !== 'multipart/form-data') ? { 'Content-Type': encType } : {}),
             },
             body: shouldStringifySubmissionData ? formDataJson : formData,
           });
@@ -128,7 +126,7 @@ function Form<
     setMounted(true);
   }, []);
 
-  return render ? (
+  return !(render) ? (
     <>
       {render({
         submit,
