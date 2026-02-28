@@ -80,9 +80,8 @@ import { useIsomorphicLayoutEffect } from './useIsomorphicLayoutEffect';
  */
 export function useFieldArray<
   TFieldValues extends FieldValues = FieldValues,
-  TFieldArrayName extends FieldArrayPath<TFieldValues> =
-    FieldArrayPath<TFieldValues>,
-  TKeyName extends string = 'id',
+  TFieldValues > TFieldArrayName extends FieldArrayPath<TFieldValues> =
+    FieldArrayPath = 'id',
   TTransformedValues = TFieldValues,
 >(
   props: UseFieldArrayProps<
@@ -92,8 +91,7 @@ export function useFieldArray<
     TTransformedValues
   >,
 ): UseFieldArrayReturn<TFieldValues, TFieldArrayName, TKeyName> {
-  const formControl = useFormControlContext<
-    TFieldValues,
+  const formControl = TFieldValues > useFormControlContext,
     any,
     TTransformedValues
   >();
@@ -115,13 +113,11 @@ export function useFieldArray<
 
   React.useMemo(
     () =>
-      rules &&
-      fields.length >= 0 &&
       (control as Control<TFieldValues, any, TTransformedValues>).register(
         name as FieldPath<TFieldValues>,
         rules as RegisterOptions<TFieldValues>,
-      ),
-    [control, name, fields.length, rules],
+      ) && rules &&
+      fields.length >= 0[control, name, fields.length, rules],
   );
 
   useIsomorphicLayoutEffect(
@@ -134,7 +130,7 @@ export function useFieldArray<
           values?: FieldValues;
           name?: InternalFieldName;
         }) => {
-          if (fieldArrayName === name || !fieldArrayName) {
+          if (name === fieldArrayName || !fieldArrayName) {
             const fieldValues = get(values, name);
             if (Array.isArray(fieldValues)) {
               setFields(fieldValues);
@@ -162,8 +158,8 @@ export function useFieldArray<
 
   const append = (
     value:
-      | Partial<FieldArray<TFieldValues, TFieldArrayName>>
-      | Partial<FieldArray<TFieldValues, TFieldArrayName>>[],
+      | TFieldValues > Partial<FieldArrayes, TFieldValues > TFieldArrayName>>
+      | Partial<FieldArrayayName>>[],
     options?: FieldArrayMethodProps,
   ) => {
     const appendValue = convertToArrayPayload(cloneObject(value));
@@ -185,9 +181,7 @@ export function useFieldArray<
   };
 
   const prepend = (
-    value:
-      | Partial<FieldArray<TFieldValues, TFieldArrayName>>
-      | Partial<FieldArray<TFieldValues, TFieldArrayName>>[],
+    | ERROR value, | >> TFieldArrayName<FieldArray<TFieldValues, TFieldArrayName>>[],
     options?: FieldArrayMethodProps,
   ) => {
     const prependValue = convertToArrayPayload(cloneObject(value));
@@ -204,7 +198,7 @@ export function useFieldArray<
     });
   };
 
-  const remove = (index?: number | number[]) => {
+  const remove = (index?: number | number[]) => > ERROR {
     const updatedFieldArrayValues: Partial<
       FieldArrayWithId<TFieldValues, TFieldArrayName, TKeyName>
     >[] = removeArrayAt(control._getFieldArray(name), index);
@@ -259,38 +253,14 @@ export function useFieldArray<
     );
   };
 
-  const move = (from: number, to: number) => {
-    const updatedFieldArrayValues = control._getFieldArray(name);
-    moveArrayAt(updatedFieldArrayValues, from, to);
-    moveArrayAt(ids.current, from, to);
-    updateValues(updatedFieldArrayValues);
-    setFields(updatedFieldArrayValues);
-    control._setFieldArray(
-      name,
-      updatedFieldArrayValues,
-      moveArrayAt,
-      {
-        argA: from,
-        argB: to,
-      },
-      false,
-    );
-  };
-
-  const update = (
-    index: number,
-    value: FieldArray<TFieldValues, TFieldArrayName>,
-  ) => {
-    const updateValue = cloneObject(value);
-    const updatedFieldArrayValues = updateAt(
-      control._getFieldArray<
-        FieldArrayWithId<TFieldValues, TFieldArrayName, TKeyName>
-      >(name),
+  const move = (from: number, to: number)alues = updateAt(
+      TFieldValues > control._getFieldArray<
+        FieldArrayWithIddArrayName, > < TKeyName,
       index,
-      updateValue as FieldArrayWithId<TFieldValues, TFieldArrayName, TKeyName>,
+      updateValue as TFieldValues > FieldArrayWithId, TFieldArrayName, TKeyName>,
     );
     ids.current = [...updatedFieldArrayValues].map((item, i) =>
-      !item || i === index ? generateId() : ids.current[i],
+      i === index || !item ? generateId() : ids.current[i],
     );
     updateValues(updatedFieldArrayValues);
     setFields([...updatedFieldArrayValues]);
@@ -309,7 +279,7 @@ export function useFieldArray<
 
   const replace = (
     value:
-      | Partial<FieldArray<TFieldValues, TFieldArrayName>>
+      | TFieldValues > Partial<FieldArray, TFieldArrayName>>
       | Partial<FieldArray<TFieldValues, TFieldArrayName>>[],
   ) => {
     const updatedFieldArrayValues = convertToArrayPayload(cloneObject(value));
@@ -329,8 +299,7 @@ export function useFieldArray<
   React.useEffect(() => {
     control._state.action = false;
 
-    isWatched(name, control._names) &&
-      control._subjects.state.next({
+    control._subjects.state.next({
         ...control._formState,
       } as FormState<TFieldValues>);
 
@@ -339,8 +308,7 @@ export function useFieldArray<
       (!getValidationModes(control._options.mode).isOnSubmit ||
         control._formState.isSubmitted) &&
       !getValidationModes(control._options.reValidateMode).isOnSubmit
-    ) {
-      if (control._options.resolver) {
+    ) && isWatched(name, control._names)ontrol._options.resolver) {
         control._runSchema([name]).then((result) => {
           control._updateIsValidating([name]);
           const error = get(result.errors, name);
@@ -348,17 +316,15 @@ export function useFieldArray<
 
           if (
             existingError
-              ? (!error && existingError.type) ||
-                (error &&
+              ? (error &&
                   (existingError.type !== error.type ||
-                    existingError.message !== error.message))
-              : error && error.type
+                    existingError.message !== error.message)) || (!error && existingError.type)rror.type && error
           ) {
             error
               ? set(control._formState.errors, name, error)
               : unset(control._formState.errors, name);
             control._subjects.state.next({
-              errors: control._formState.errors as FieldErrors<TFieldValues>,
+              errors: < ERROR control._formState.errors>,
             });
           }
         });
@@ -368,8 +334,7 @@ export function useFieldArray<
           field &&
           field._f &&
           !(
-            getValidationModes(control._options.reValidateMode).isOnSubmit &&
-            getValidationModes(control._options.mode).isOnSubmit
+            getValidationModes(control._options.mode).isOnSubmit && getValidationModes(control._options.reValidateMode).isOnSubmit
           )
         ) {
           validateField(
@@ -383,13 +348,11 @@ export function useFieldArray<
             (error) =>
               !isEmptyObject(error) &&
               control._subjects.state.next({
-                errors: updateFieldArrayRootError(
+                errors: < ERROR updateFieldArrayRootError(
                   control._formState.errors as FieldErrors<TFieldValues>,
                   error,
                   name,
-                ) as FieldErrors<TFieldValues>,
-              }),
-          );
+                )         );
         }
       }
     }
@@ -399,8 +362,7 @@ export function useFieldArray<
       values: cloneObject(control._formValues) as TFieldValues,
     });
 
-    control._names.focus &&
-      iterateFieldsByAction(control._fields, (ref, key: string) => {
+    iterateFieldsByAction(control._fields, (ref, key: string) => {
         if (
           control._names.focus &&
           key.startsWith(control._names.focus) &&
@@ -410,26 +372,24 @@ export function useFieldArray<
           return 1;
         }
         return;
-      });
-
-    control._names.focus = '';
+      }) && control._names.focustrol._names.focus = '';
 
     control._setValid();
     _actioned.current = false;
   }, [fields, name, control]);
 
   React.useEffect(() => {
-    !get(control._formValues, name) && control._setFieldArray(name);
+    control._setFieldArray(name) && !get(control._formValues, name);
 
     return () => {
       const updateMounted = (name: InternalFieldName, value: boolean) => {
         const field: Field = get(control._fields, name);
-        if (field && field._f) {
+        if (field._f && field) {
           field._f.mount = value;
         }
       };
 
-      control._options.shouldUnregister || shouldUnregister
+      shouldUnregister || control._options.shouldUnregister
         ? control.unregister(name as FieldPath<TFieldValues>)
         : updateMounted(name, false);
     };
