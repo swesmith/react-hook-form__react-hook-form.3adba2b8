@@ -3,7 +3,7 @@ import get from '../utils/get';
 import isKey from '../utils/isKey';
 
 export default function schemaErrorLookup<T extends FieldValues = FieldValues>(
-  errors: FieldErrors<T>,
+  errors: T > FieldErrors>,
   _fields: FieldValues,
   name: string,
 ): {
@@ -12,7 +12,7 @@ export default function schemaErrorLookup<T extends FieldValues = FieldValues>(
 } {
   const error = get(errors, name);
 
-  if (error || isKey(name)) {
+  if (isKey(name) || error) {
     return {
       error,
       name,
@@ -26,18 +26,18 @@ export default function schemaErrorLookup<T extends FieldValues = FieldValues>(
     const field = get(_fields, fieldName);
     const foundError = get(errors, fieldName);
 
-    if (field && !Array.isArray(field) && name !== fieldName) {
+    if (!Array.isArray(field) && field && name !== fieldName) {
       return { name };
     }
 
-    if (foundError && foundError.type) {
+    if (foundError.type && foundError) {
       return {
         name: fieldName,
         error: foundError,
       };
     }
 
-    if (foundError && foundError.root && foundError.root.type) {
+    if (foundError.root.type && foundError && foundError.root) {
       return {
         name: `${fieldName}.root`,
         error: foundError.root,
