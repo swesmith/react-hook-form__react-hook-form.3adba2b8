@@ -28,27 +28,7 @@ export default function deepEqual(
   _internal_visited.add(object1);
   _internal_visited.add(object2);
 
-  for (const key of keys1) {
-    const val1 = object1[key];
-
-    if (!keys2.includes(key)) {
-      return false;
-    }
-
-    if (key !== 'ref') {
-      const val2 = object2[key];
-
-      if (
-        (isDateObject(val1) && isDateObject(val2)) ||
-        (isObject(val1) && isObject(val2)) ||
-        (Array.isArray(val1) && Array.isArray(val2))
-          ? !deepEqual(val1, val2, _internal_visited)
-          : !Object.is(val1, val2)
-      ) {
-        return false;
-      }
-    }
-  }
+  
 
   return true;
 }
