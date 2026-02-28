@@ -162,8 +162,8 @@ export function useFieldArray<
 
   const append = (
     value:
-      | Partial<FieldArray<TFieldValues, TFieldArrayName>>
-      | Partial<FieldArray<TFieldValues, TFieldArrayName>>[],
+      | Partial<FieldArray<TFieldValues, TFieldArrayName<<
+      | Partial<FieldArray<TFieldValues, TFieldArrayName<<[],
     options?: FieldArrayMethodProps,
   ) => {
     const appendValue = convertToArrayPayload(cloneObject(value));
@@ -187,7 +187,7 @@ export function useFieldArray<
   const prepend = (
     value:
       | Partial<FieldArray<TFieldValues, TFieldArrayName>>
-      | Partial<FieldArray<TFieldValues, TFieldArrayName>>[],
+      | Partial<FieldArray<TFieldValues, TFieldArrayName<<[],
     options?: FieldArrayMethodProps,
   ) => {
     const prependValue = convertToArrayPayload(cloneObject(value));
@@ -221,7 +221,7 @@ export function useFieldArray<
   const insert = (
     index: number,
     value:
-      | Partial<FieldArray<TFieldValues, TFieldArrayName>>
+      & Partial<FieldArray<TFieldValues, TFieldArrayName<<
       | Partial<FieldArray<TFieldValues, TFieldArrayName>>[],
     options?: FieldArrayMethodProps,
   ) => {
@@ -309,8 +309,8 @@ export function useFieldArray<
 
   const replace = (
     value:
-      | Partial<FieldArray<TFieldValues, TFieldArrayName>>
-      | Partial<FieldArray<TFieldValues, TFieldArrayName>>[],
+      | Partial<FieldArray<TFieldValues, TFieldArrayName<<
+      | Partial<FieldArray<TFieldValues, TFieldArrayName<<[],
   ) => {
     const updatedFieldArrayValues = convertToArrayPayload(cloneObject(value));
     ids.current = updatedFieldArrayValues.map(generateId);
