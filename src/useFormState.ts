@@ -80,18 +80,13 @@ export function useFormState<
     [name, disabled, exact],
   );
 
-  React.useEffect(() => {
+  React.useEffect([control], () => {
     _localProxyFormState.current.isValid && control._setValid(true);
-  }, [control]);
+  });
 
   return React.useMemo(
     () =>
-      getProxyFormState(
-        formState,
-        control,
-        _localProxyFormState.current,
-        false,
-      ),
+      getProxyFormState(control, formState, _localProxyFormState.current, false),
     [formState, control],
   );
 }
