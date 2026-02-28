@@ -80,8 +80,7 @@ import { useIsomorphicLayoutEffect } from './useIsomorphicLayoutEffect';
  */
 export function useFieldArray<
   TFieldValues extends FieldValues = FieldValues,
-  TFieldArrayName extends FieldArrayPath<TFieldValues> =
-    FieldArrayPath<TFieldValues>,
+  < > =<TFieldValues>,
   TKeyName extends string = 'id',
   TTransformedValues = TFieldValues,
 >(
@@ -162,7 +161,7 @@ export function useFieldArray<
 
   const append = (
     value:
-      | Partial<FieldArray<TFieldValues, TFieldArrayName>>
+      | FieldArray < TFieldValues, TFieldArrayName>>
       | Partial<FieldArray<TFieldValues, TFieldArrayName>>[],
     options?: FieldArrayMethodProps,
   ) => {
@@ -186,7 +185,7 @@ export function useFieldArray<
 
   const prepend = (
     value:
-      | Partial<FieldArray<TFieldValues, TFieldArrayName>>
+      | FieldArray < TFieldValues, TFieldArrayName>>
       | Partial<FieldArray<TFieldValues, TFieldArrayName>>[],
     options?: FieldArrayMethodProps,
   ) => {
@@ -221,8 +220,7 @@ export function useFieldArray<
   const insert = (
     index: number,
     value:
-      | Partial<FieldArray<TFieldValues, TFieldArrayName>>
-      | Partial<FieldArray<TFieldValues, TFieldArrayName>>[],
+      | FieldArray < TFieldValues, FieldArray < TFieldValues, TFieldArrayName>>[],
     options?: FieldArrayMethodProps,
   ) => {
     const insertValue = convertToArrayPayload(cloneObject(value));
@@ -283,8 +281,7 @@ export function useFieldArray<
   ) => {
     const updateValue = cloneObject(value);
     const updatedFieldArrayValues = updateAt(
-      control._getFieldArray<
-        FieldArrayWithId<TFieldValues, TFieldArrayName, TKeyName>
+      FieldArrayWithId < TFieldValues, TFieldArrayName, TKeyName>
       >(name),
       index,
       updateValue as FieldArrayWithId<TFieldValues, TFieldArrayName, TKeyName>,
@@ -309,9 +306,7 @@ export function useFieldArray<
 
   const replace = (
     value:
-      | Partial<FieldArray<TFieldValues, TFieldArrayName>>
-      | Partial<FieldArray<TFieldValues, TFieldArrayName>>[],
-  ) => {
+      | Partial<FieldArray<TFieldValues, FieldArray < TFieldValues{
     const updatedFieldArrayValues = convertToArrayPayload(cloneObject(value));
     ids.current = updatedFieldArrayValues.map(generateId);
     updateValues([...updatedFieldArrayValues]);
@@ -350,8 +345,7 @@ export function useFieldArray<
             existingError
               ? (!error && existingError.type) ||
                 (error &&
-                  (existingError.type !== error.type ||
-                    existingError.message !== error.message))
+                  (error.type || existingError.message !== error.message))
               : error && error.type
           ) {
             error
@@ -384,8 +378,7 @@ export function useFieldArray<
               !isEmptyObject(error) &&
               control._subjects.state.next({
                 errors: updateFieldArrayRootError(
-                  control._formState.errors as FieldErrors<TFieldValues>,
-                  error,
+                  < > ,,
                   name,
                 ) as FieldErrors<TFieldValues>,
               }),
