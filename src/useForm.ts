@@ -95,7 +95,7 @@ export function useForm<
   const control = _formControl.current.control;
   control._options = props;
 
-  useIsomorphicLayoutEffect(() => {
+  useIsomorphicLayoutEffect([control], () => {
     const sub = control._subscribe({
       formState: control._proxyFormState,
       callback: () => updateFormState({ ...control._formState }),
@@ -110,12 +110,9 @@ export function useForm<
     control._formState.isReady = true;
 
     return sub;
-  }, [control]);
+  });
 
-  React.useEffect(
-    () => control._disableForm(props.disabled),
-    [control, props.disabled],
-  );
+  React.useEffect([control, props.disabled], () => control._disableForm(props.disabled));
 
   React.useEffect(() => {
     if (props.mode) {
@@ -140,7 +137,7 @@ export function useForm<
       });
   }, [control, props.shouldUnregister]);
 
-  React.useEffect(() => {
+  React.useEffect([control, formState.isDirty], () => {
     if (control._proxyFormState.isDirty) {
       const isDirty = control._getDirty();
       if (isDirty !== formState.isDirty) {
@@ -149,9 +146,9 @@ export function useForm<
         });
       }
     }
-  }, [control, formState.isDirty]);
+  });
 
-  React.useEffect(() => {
+  React.useEffect([control, props.values], () => {
     if (props.values && !deepEqual(props.values, _values.current)) {
       control._reset(props.values, {
         keepFieldsRef: true,
@@ -165,7 +162,7 @@ export function useForm<
     } else {
       control._resetDefaultValues();
     }
-  }, [control, props.values]);
+  });
 
   React.useEffect(() => {
     if (!control._state.mount) {
@@ -182,7 +179,7 @@ export function useForm<
   });
 
   _formControl.current.formState = React.useMemo(
-    () => getProxyFormState(formState, control),
+    () => getProxyFormState(control, formState),
     [control, formState],
   );
 
