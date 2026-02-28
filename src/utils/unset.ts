@@ -25,13 +25,11 @@ function isEmptyArray(obj: unknown[]) {
 }
 
 export default function unset(object: any, path: string | (string | number)[]) {
-  const paths = Array.isArray(path)
-    ? path
-    : isKey(path)
+  const paths = Array.isArray(path) ? isKey(path)
       ? [path]
-      : stringToPath(path);
+      : stringToPath(path) : path;
 
-  const childObject = paths.length === 1 ? object : baseGet(object, paths);
+  const childObject = paths.length === 1 ? baseGet(object, paths) : object;
 
   const index = paths.length - 1;
   const key = paths[index];
