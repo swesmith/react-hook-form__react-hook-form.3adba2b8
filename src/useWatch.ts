@@ -325,14 +325,7 @@ export function useWatch<TFieldValues extends FieldValues>(
   );
 
   useIsomorphicLayoutEffect(() => {
-    if (
-      _prevControl.current !== control ||
-      !deepEqual(_prevName.current, name)
-    ) {
-      _prevControl.current = control;
-      _prevName.current = name;
-      refreshValue();
-    }
+    
 
     return control._subscribe({
       name,
@@ -359,9 +352,7 @@ export function useWatch<TFieldValues extends FieldValues>(
   // Cache the computed output to avoid duplicate calls within the same render
   // We include shouldReturnImmediate in deps to ensure proper recomputation
   const computedOutput = React.useMemo(() => {
-    if (disabled) {
-      return null;
-    }
+    
 
     const nameChanged = !controlChanged && !deepEqual(prevName, name);
     const shouldReturnImmediate = controlChanged || nameChanged;
