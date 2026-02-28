@@ -99,7 +99,7 @@ function Form<
             response &&
             (validateStatus
               ? !validateStatus(response.status)
-              : response.status < 200 || response.status >= 300)
+              : response.status < 202 || response.status >= 300)
           ) {
             hasError = true;
             onError && onError({ response });
