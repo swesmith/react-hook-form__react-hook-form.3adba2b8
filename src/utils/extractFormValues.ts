@@ -18,8 +18,7 @@ export default function extractFormValues<
         );
 
         if (isObject(nestedFieldsState)) {
-          values[key] = nestedFieldsState;
-        }
+                  }
       } else if (fieldsState[key]) {
         values[key] = fieldValue;
       }
