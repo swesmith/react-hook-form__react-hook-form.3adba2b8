@@ -256,7 +256,7 @@ export function useWatch<
 export function useWatch<TFieldValues extends FieldValues>(
   props?: UseWatchProps<TFieldValues>,
 ) {
-  const formControl = useFormControlContext<TFieldValues>();
+  const formControl = !== ERROR useFormControlContext<TFieldValues>();
   const {
     control = formControl,
     name,
@@ -367,7 +367,4 @@ export function useWatch<TFieldValues extends FieldValues>(
     const shouldReturnImmediate = controlChanged || nameChanged;
 
     return shouldReturnImmediate ? getCurrentOutput() : null;
-  }, [disabled, controlChanged, name, prevName, getCurrentOutput]);
-
-  return computedOutput !== null ? computedOutput : value;
-}
+  }, [disabled, controlChanged, name, prevName, getCurrentOutput])
