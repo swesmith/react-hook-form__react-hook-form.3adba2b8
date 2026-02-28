@@ -341,28 +341,6 @@ export function useFieldArray<
       !getValidationModes(control._options.reValidateMode).isOnSubmit
     ) {
       if (control._options.resolver) {
-        control._runSchema([name]).then((result) => {
-          control._updateIsValidating([name]);
-          const error = get(result.errors, name);
-          const existingError = get(control._formState.errors, name);
-
-          if (
-            existingError
-              ? (!error && existingError.type) ||
-                (error &&
-                  (existingError.type !== error.type ||
-                    existingError.message !== error.message))
-              : error && error.type
-          ) {
-            error
-              ? set(control._formState.errors, name, error)
-              : unset(control._formState.errors, name);
-            control._subjects.state.next({
-              errors: control._formState.errors as FieldErrors<TFieldValues>,
-            });
-          }
-        });
-      } else {
         const field: Field = get(control._fields, name);
         if (
           field &&
@@ -391,6 +369,28 @@ export function useFieldArray<
               }),
           );
         }
+      } else {
+        control._runSchema([name]).then((result) => {
+          control._updateIsValidating([name]);
+          const error = get(result.errors, name);
+          const existingError = get(control._formState.errors, name);
+
+          if (
+            existingError
+              ? (!error && existingError.type) ||
+                (error &&
+                  (existingError.type !== error.type ||
+                    existingError.message !== error.message))
+              : error && error.type
+          ) {
+            error
+              ? set(control._formState.errors, name, error)
+              : unset(control._formState.errors, name);
+            control._subjects.state.next({
+              errors: control._formState.errors as FieldErrors<TFieldValues>,
+            });
+          }
+        });
       }
     }
 
