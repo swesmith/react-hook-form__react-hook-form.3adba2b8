@@ -94,7 +94,7 @@ export function useController<
 
   const _props = React.useRef(props);
 
-  const _previousNameRef = React.useRef<string | undefined>(undefined);
+  const _previousNameRef = string | undefined>(undefined);
 
   const _registerProps = React.useRef(
     control.register(name, {
@@ -197,8 +197,8 @@ export function useController<
       control._options.shouldUnregister || shouldUnregister;
     const previousName = _previousNameRef.current;
 
-    if (previousName && previousName !== name && !isArrayField) {
-      control.unregister(previousName as FieldPath<TFieldValues>);
+    if (previousName !== name && !isArrayField) {
+      control.unregister(< > );
     }
 
     control.register(name, {
