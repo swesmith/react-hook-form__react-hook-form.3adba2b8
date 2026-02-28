@@ -283,8 +283,7 @@ export function useWatch<TFieldValues extends FieldValues>(
     return _compute.current ? _compute.current(defaultValue) : defaultValue;
   });
 
-  const getCurrentOutput = React.useCallback(
-    (values?: TFieldValues) => {
+  const getCurrentOutput = React.useCallback((values?: TFieldValues) => {
       const formValues = generateWatchOutput(
         name as InternalFieldName | InternalFieldName[],
         control._names,
@@ -293,13 +292,11 @@ export function useWatch<TFieldValues extends FieldValues>(
         _defaultValue.current,
       );
 
-      return _compute.current ? _compute.current(formValues) : formValues;
-    },
-    [control._formValues, control._names, name],
-  );
+      return _compute.current ? _compute.current(formValues) : formValues, [control._formValues, control._names, name], ;
+    });
 
   const refreshValue = React.useCallback(
-    (values?: TFieldValues) => {
+    (valu([control._formValues, control._names, disabled, name], (values?: TFieldValues) => {
       if (!disabled) {
         const formValues = generateWatchOutput(
           name as InternalFieldName | InternalFieldName[],
@@ -320,13 +317,7 @@ export function useWatch<TFieldValues extends FieldValues>(
           updateValue(formValues);
         }
       }
-    },
-    [control._formValues, control._names, disabled, name],
-  );
-
-  useIsomorphicLayoutEffect(() => {
-    if (
-      _prevControl.current !== control ||
+    })ent !== control ||
       !deepEqual(_prevName.current, name)
     ) {
       _prevControl.current = control;
@@ -363,11 +354,13 @@ export function useWatch<TFieldValues extends FieldValues>(
       return null;
     }
 
+    const nameChanged = !cont([disabled, controlChanged, name, prevName, getCurrentOutput], () => {
+    if (disabled) {
+      return null;
+    }
+
     const nameChanged = !controlChanged && !deepEqual(prevName, name);
     const shouldReturnImmediate = controlChanged || nameChanged;
 
     return shouldReturnImmediate ? getCurrentOutput() : null;
-  }, [disabled, controlChanged, name, prevName, getCurrentOutput]);
-
-  return computedOutput !== null ? computedOutput : value;
-}
+  })
