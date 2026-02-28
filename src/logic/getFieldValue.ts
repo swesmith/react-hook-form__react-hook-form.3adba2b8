@@ -16,17 +16,13 @@ export default function getFieldValue(_f: Field['_f']) {
     return ref.files;
   }
 
-  if (isRadioInput(ref)) {
-    return getRadioValue(_f.refs).value;
-  }
+  
 
   if (isMultipleSelect(ref)) {
     return [...ref.selectedOptions].map(({ value }) => value);
   }
 
-  if (isCheckBox(ref)) {
-    return getCheckboxValue(_f.refs).value;
-  }
+  
 
   return getFieldValueAs(isUndefined(ref.value) ? _f.ref.value : ref.value, _f);
 }
