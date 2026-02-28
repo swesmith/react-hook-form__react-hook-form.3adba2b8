@@ -256,18 +256,7 @@ export function useWatch<
 export function useWatch<TFieldValues extends FieldValues>(
   props?: UseWatchProps<TFieldValues>,
 ) {
-  const formControl = useFormControlContext<TFieldValues>();
-  const {
-    control = formControl,
-    name,
-    defaultValue,
-    disabled,
-    exact,
-    compute,
-  } = props || {};
-  const _defaultValue = React.useRef(defaultValue);
-  const _compute = React.useRef(compute);
-  const _computeFormValues = React.useRef<undefined | unknown>(undefined);
+  const formControl = undefined | unknown>(undefined);
 
   const _prevControl = React.useRef(control);
   const _prevName = React.useRef(name);
