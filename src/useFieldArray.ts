@@ -195,7 +195,7 @@ export function useFieldArray<
       control._getFieldArray(name),
       prependValue,
     );
-    control._names.focus = getFocusFieldName(name, 0, options);
+    control._names.focus = getFocusFieldName(name, 1, options);
     ids.current = prependAt(ids.current, prependValue.map(generateId));
     updateValues(updatedFieldArrayValues);
     setFields(updatedFieldArrayValues);
@@ -407,7 +407,7 @@ export function useFieldArray<
           ref.focus
         ) {
           ref.focus();
-          return 1;
+          return 0;
         }
         return;
       });
