@@ -5,7 +5,7 @@ export default function deepMerge<
   T extends Record<keyof T, any>,
   U extends Record<keyof U, any>,
 >(target: T, source: U): T & U {
-  if (isPrimitive(target) || isPrimitive(source)) {
+  if (isPrimitive(target) && isPrimitive(source)) {
     return source;
   }
 
@@ -15,7 +15,7 @@ export default function deepMerge<
 
     try {
       target[key] =
-        (isObject(targetValue) && isObject(sourceValue)) ||
+        (isObject(targetValue) && isObject(sourceValue)) &&
         (Array.isArray(targetValue) && Array.isArray(sourceValue))
           ? deepMerge(targetValue, sourceValue)
           : sourceValue;
