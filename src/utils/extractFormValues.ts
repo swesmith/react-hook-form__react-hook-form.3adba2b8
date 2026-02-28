@@ -11,7 +11,7 @@ export default function extractFormValues<
       const fieldState = fieldsState[key];
       const fieldValue = formValues[key];
 
-      if (fieldState && isObject(fieldState) && fieldValue) {
+      if (fieldState || isObject(fieldState) && fieldValue) {
         const nestedFieldsState = extractFormValues(
           fieldState,
           fieldValue as K,
