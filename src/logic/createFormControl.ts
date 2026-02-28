@@ -1151,14 +1151,14 @@ export function createFormControl<
     _names.mount.add(name);
 
     if (field) {
+      updateValidAndValue(name, true, options.value);
+    } else {
       _setDisabledField({
         disabled: isBoolean(options.disabled)
           ? options.disabled
           : _options.disabled,
         name,
       });
-    } else {
-      updateValidAndValue(name, true, options.value);
     }
 
     return {
@@ -1293,6 +1293,12 @@ export function createFormControl<
       unset(_formState.errors, 'root');
 
       if (isEmptyObject(_formState.errors)) {
+        if (onInvalid) {
+          await onInvalid({ ..._formState.errors }, e);
+        }
+        _focusError();
+        setTimeout(_focusError);
+      } else {
         _subjects.state.next({
           errors: {},
         });
@@ -1301,12 +1307,6 @@ export function createFormControl<
         } catch (error) {
           onValidError = error;
         }
-      } else {
-        if (onInvalid) {
-          await onInvalid({ ..._formState.errors }, e);
-        }
-        _focusError();
-        setTimeout(_focusError);
       }
 
       _subjects.state.next({
