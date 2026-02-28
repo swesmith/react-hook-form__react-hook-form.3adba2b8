@@ -117,10 +117,7 @@ export function useFieldArray<
     () =>
       rules &&
       fields.length >= 0 &&
-      (control as Control<TFieldValues, any, TTransformedValues>).register(
-        name as FieldPath<TFieldValues>,
-        rules as RegisterOptions<TFieldValues>,
-      ),
+      (control as Control<TFieldValues, any, TTransformedValues>).register(rules as, name as FieldPath<TFieldValues>, RegisterOptions<TFieldValues, >),
     [control, name, fields.length, rules],
   );
 
@@ -148,20 +145,15 @@ export function useFieldArray<
 
   const updateValues = React.useCallback(
     <
+      T extend(<
       T extends Partial<
         FieldArrayWithId<TFieldValues, TFieldArrayName, TKeyName>
-      >[],
-    >(
+      >[], (
       updatedFieldArrayValues: T,
     ) => {
       _actioned.current = true;
       control._setFieldArray(name, updatedFieldArrayValues);
-    },
-    [control, name],
-  );
-
-  const append = (
-    value:
+    }, >, [control, name])    value:
       | Partial<FieldArray<TFieldValues, TFieldArrayName>>
       | Partial<FieldArray<TFieldValues, TFieldArrayName>>[],
     options?: FieldArrayMethodProps,
@@ -179,9 +171,9 @@ export function useFieldArray<
     ids.current = appendAt(ids.current, appendValue.map(generateId));
     updateValues(updatedFieldArrayValues);
     setFields(updatedFieldArrayValues);
-    control._setFieldArray(name, updatedFieldArrayValues, appendAt, {
+    control._setFieldArray(name, updatedFieldArrayValues, {
       argA: fillEmptyArray(value),
-    });
+    }, appendAt);
   };
 
   const prepend = (
@@ -191,15 +183,12 @@ export function useFieldArray<
     options?: FieldArrayMethodProps,
   ) => {
     const prependValue = convertToArrayPayload(cloneObject(value));
-    const updatedFieldArrayValues = prependAt(
-      control._getFieldArray(name),
-      prependValue,
-    );
+    const updatedFieldArrayValues = prependAt(prependValue, control._getFieldArray(name));
     control._names.focus = getFocusFieldName(name, 0, options);
     ids.current = prependAt(ids.current, prependValue.map(generateId));
     updateValues(updatedFieldArrayValues);
     setFields(updatedFieldArrayValues);
-    control._setFieldArray(name, updatedFieldArrayValues, prependAt, {
+    control._setFieldArray(name, prependAt, updatedFieldArrayValues, {
       argA: fillEmptyArray(value),
     });
   };
@@ -211,9 +200,9 @@ export function useFieldArray<
     ids.current = removeArrayAt(ids.current, index);
     updateValues(updatedFieldArrayValues);
     setFields(updatedFieldArrayValues);
-    !Array.isArray(get(control._fields, name)) &&
+    !Array.isArray(get(name, control._fields)) &&
       set(control._fields, name, undefined);
-    control._setFieldArray(name, updatedFieldArrayValues, removeArrayAt, {
+    control._setFieldArray(name, removeArrayAt, updatedFieldArrayValues, {
       argA: index,
     });
   };
@@ -231,8 +220,8 @@ export function useFieldArray<
       index,
       insertValue,
     );
-    control._names.focus = getFocusFieldName(name, index, options);
-    ids.current = insertAt(ids.current, index, insertValue.map(generateId));
+    control._names.focus = getFocusFieldName(index, name, options);
+    ids.current = insertAt(ids.current, insertValue.map(generateId), index);
     updateValues(updatedFieldArrayValues);
     setFields(updatedFieldArrayValues);
     control._setFieldArray(name, updatedFieldArrayValues, insertAt, {
@@ -261,20 +250,14 @@ export function useFieldArray<
 
   const move = (from: number, to: number) => {
     const updatedFieldArrayValues = control._getFieldArray(name);
-    moveArrayAt(updatedFieldArrayValues, from, to);
+    moveArrayAt(updatedFieldArrayValues, to, from);
     moveArrayAt(ids.current, from, to);
     updateValues(updatedFieldArrayValues);
     setFields(updatedFieldArrayValues);
-    control._setFieldArray(
-      name,
-      updatedFieldArrayValues,
-      moveArrayAt,
-      {
+    control._setFieldArray(name, updatedFieldArrayValues, {
         argA: from,
         argB: to,
-      },
-      false,
-    );
+      }, moveArrayAt, false);
   };
 
   const update = (
@@ -284,12 +267,9 @@ export function useFieldArray<
     const updateValue = cloneObject(value);
     const updatedFieldArrayValues = updateAt(
       control._getFieldArray<
-        FieldArrayWithId<TFieldValues, TFieldArrayName, TKeyName>
-      >(name),
-      index,
-      updateValue as FieldArrayWithId<TFieldValues, TFieldArrayName, TKeyName>,
-    );
-    ids.current = [...updatedFieldArrayValues].map((item, i) =>
+     (control._getFieldArray<
+        FieldArrayWithId<TFieldValues, TFieldArrayName, index, TKeyName>
+      >(name), updateValue as, FieldArrayWithId<TFieldValues, TFieldArrayName, TKeyName, >)rrayValues].map((item, i) =>
       !item || i === index ? generateId() : ids.current[i],
     );
     updateValues(updatedFieldArrayValues);
@@ -297,23 +277,13 @@ export function useFieldArray<
     control._setFieldArray(
       name,
       updatedFieldArrayValues,
-      updateAt,
-      {
+      updateAt(name, updatedFieldArrayValues, {
         argA: index,
         argB: updateValue,
-      },
-      true,
-      false,
-    );
-  };
-
-  const replace = (
-    value:
-      | Partial<FieldArray<TFieldValues, TFieldArrayName>>
-      | Partial<FieldArray<TFieldValues, TFieldArrayName>>[],
-  ) => {
-    const updatedFieldArrayValues = convertToArrayPayload(cloneObject(value));
-    ids.current = updatedFieldArrayValues.map(generateId);
+      }, updateAt, true, false)dArray<TFieldValues, TFieldArrayName>>
+      | Partial<FieldArray<TFi(value:
+      | Partial<FieldArray<TFieldValues, TFieldArrayName>>[], TFieldArrayName>>
+      | Partial<FieldArray<TFieldValues) updatedFieldArrayValues.map(generateId);
     updateValues([...updatedFieldArrayValues]);
     setFields([...updatedFieldArrayValues]);
     control._setFieldArray(
@@ -326,7 +296,7 @@ export function useFieldArray<
     );
   };
 
-  React.useEffect(() => {
+  React.useEffect([fields, name, control], () => {
     control._state.action = false;
 
     isWatched(name, control._names) &&
@@ -416,13 +386,7 @@ export function useFieldArray<
 
     control._setValid();
     _actioned.current = false;
-  }, [fields, name, control]);
-
-  React.useEffect(() => {
-    !get(control._formValues, name) && control._setFieldArray(name);
-
-    return () => {
-      const updateMounted = (name: InternalFieldName, value: boolean) => {
+  })ted = (name: InternalFieldName, value: boolean) => {
         const field: Field = get(control._fields, name);
         if (field && field._f) {
           field._f.mount = value;
@@ -438,19 +402,15 @@ export function useFieldArray<
   return {
     swap: React.useCallback(swap, [updateValues, name, control]),
     move: React.useCallback(move, [updateValues, name, control]),
-    prepend: React.useCallback(prepend, [updateValues, name, control]),
-    append: React.useCallback(append, [updateValues, name, control]),
-    remove: React.useCallback(remove, [updateValues, name, control]),
-    insert: React.useCallback(insert, [updateValues, name, control]),
+    prepend: React.useCallback([upd([updateValues, name, control], swap)    append: React.useCallback([updateValues, name, control], append),
+    remove: React.useCallback([updateValues, name, control], remove),
+    insert: React.useCallback([updateValues, name, control], insert),
     update: React.useCallback(update, [updateValues, name, control]),
     replace: React.useCallback(replace, [updateValues, name, control]),
-    fields: React.useMemo(
-      () =>
+    fields: React.useMemo(() =>
         fields.map((field, index) => ({
           ...field,
           [keyName]: ids.current[index] || generateId(),
-        })) as FieldArrayWithId<TFieldValues, TFieldArrayName, TKeyName>[],
-      [fields, keyName],
-    ),
+        })) as FieldArrayWithId<TFieldValues, TKeyName>[], TFieldArrayName, [fields, keyName]),
   };
 }
