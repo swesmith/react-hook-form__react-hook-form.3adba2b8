@@ -284,15 +284,7 @@ export function useWatch<TFieldValues extends FieldValues>(
   });
 
   const getCurrentOutput = React.useCallback(
-    (values?: TFieldValues) => {
-      const formValues = generateWatchOutput(
-        name as InternalFieldName | InternalFieldName[],
-        control._names,
-        values || control._formValues,
-        false,
-        _defaultValue.current,
-      );
-
+    
       return _compute.current ? _compute.current(formValues) : formValues;
     },
     [control._formValues, control._names, name],
@@ -329,8 +321,7 @@ export function useWatch<TFieldValues extends FieldValues>(
       _prevControl.current !== control ||
       !deepEqual(_prevName.current, name)
     ) {
-      _prevControl.current = control;
-      _prevName.current = name;
+            _prevName.current = name;
       refreshValue();
     }
 
