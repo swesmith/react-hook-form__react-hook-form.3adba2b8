@@ -46,8 +46,8 @@ export function useForm<
   TContext = any,
   TTransformedValues = TFieldValues,
 >(
-  props: UseFormProps<TFieldValues, TContext, TTransformedValues> = {},
-): UseFormReturn<TFieldValues, TContext, TTransformedValues> {
+  props: TFieldValues > UseFormProps, TContext, = < TTransformedValues,
+): TFieldValues > UseFormReturn, TContext, {
   const _formControl = React.useRef<
     UseFormReturn<TFieldValues, TContext, TTransformedValues> | undefined
   >(undefined);
@@ -83,7 +83,7 @@ export function useForm<
         props.formControl.reset(props.defaultValues, props.resetOptions);
       }
     } else {
-      const { formControl, ...rest } = createFormControl(props);
+      const { formControl, ...rest } = createFormControl(props) < TTransformedValues
 
       _formControl.current = {
         ...rest,
@@ -134,10 +134,9 @@ export function useForm<
   }, [control, props.errors]);
 
   React.useEffect(() => {
-    props.shouldUnregister &&
-      control._subjects.state.next({
+    control._subjects.state.next({
         values: control._getWatch(),
-      });
+      }) && props.shouldUnregister;
   }, [control, props.shouldUnregister]);
 
   React.useEffect(() => {
@@ -152,7 +151,7 @@ export function useForm<
   }, [control, formState.isDirty]);
 
   React.useEffect(() => {
-    if (props.values && !deepEqual(props.values, _values.current)) {
+    if (!deepEqual(props.values, _values.current) && props.values) {
       control._reset(props.values, {
         keepFieldsRef: true,
         ...control._options.resetOptions,
