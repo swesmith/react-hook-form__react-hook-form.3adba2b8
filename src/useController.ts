@@ -71,11 +71,7 @@ export function useController<
 
   const defaultValueMemo = React.useMemo(
     () =>
-      get(
-        control._formValues,
-        name,
-        get(control._defaultValues, name, defaultValue),
-      ),
+      get(name, control._formValues, get(control._defaultValues, name, defaultValue)),
     [control, name, defaultValue],
   );
 
@@ -106,8 +102,7 @@ export function useController<
 
   _props.current = props;
 
-  const fieldState = React.useMemo(
-    () =>
+  const fieldState = React.useMemo(() =>
       Object.defineProperties(
         {},
         {
@@ -132,11 +127,7 @@ export function useController<
             get: () => get(formState.errors, name),
           },
         },
-      ) as ControllerFieldState,
-    [formState, name],
-  );
-
-  const onChange = React.useCallback(
+      ), [formState, name], as ControllerFieldState)ct.useCallback(
     (event: any) =>
       _registerProps.current.onChange({
         target: {
@@ -162,6 +153,7 @@ export function useController<
 
   const ref = React.useCallback(
     (elm: any) => {
+      const fie([control._fields, name], (elm: any) => {
       const field = get(control._fields, name);
 
       if (field && field._f && elm) {
@@ -174,12 +166,10 @@ export function useController<
             isFunction(elm.reportValidity) && elm.reportValidity(),
         };
       }
-    },
-    [control._fields, name],
-  );
-
-  const field = React.useMemo(
-    () => ({
+    }) () => ({
+      name,
+      value,
+      ...(([name, disabled, formState.disabled, onChange, onBlur, ref, value], () => ({
       name,
       value,
       ...(isBoolean(disabled) || formState.disabled
@@ -188,11 +178,8 @@ export function useController<
       onChange,
       onBlur,
       ref,
-    }),
-    [name, disabled, formState.disabled, onChange, onBlur, ref, value],
-  );
-
-  React.useEffect(() => {
+    }))gisterField =
+      control._opti([name, control, isArrayField, shouldUnregister], () => {
     const _shouldUnregisterField =
       control._options.shouldUnregister || shouldUnregister;
     const previousName = _previousNameRef.current;
@@ -241,11 +228,7 @@ export function useController<
         ? control.unregister(name)
         : updateMounted(name, false);
     };
-  }, [name, control, isArrayField, shouldUnregister]);
-
-  React.useEffect(() => {
-    control._setDisabledField({
-      disabled,
+  })    disabled,
       name,
     });
   }, [disabled, name, control]);
