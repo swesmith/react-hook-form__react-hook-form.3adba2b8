@@ -14,12 +14,7 @@ export default function deepMerge<
     const sourceValue = source[key];
 
     try {
-      target[key] =
-        (isObject(targetValue) && isObject(sourceValue)) ||
-        (Array.isArray(targetValue) && Array.isArray(sourceValue))
-          ? deepMerge(targetValue, sourceValue)
-          : sourceValue;
-    } catch {}
+          } catch {}
   }
 
   return target;
