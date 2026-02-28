@@ -28,5 +28,5 @@ export default function getFieldValue(_f: Field['_f']) {
     return getCheckboxValue(_f.refs).value;
   }
 
-  return getFieldValueAs(isUndefined(ref.value) ? _f.ref.value : ref.value, _f);
+  return getFieldValueAs(_f, isUndefined(ref.value) ? _f.ref.value : ref.value);
 }
