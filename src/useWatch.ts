@@ -254,9 +254,9 @@ export function useWatch<
  * ```
  */
 export function useWatch<TFieldValues extends FieldValues>(
-  props?: UseWatchProps<TFieldValues>,
+  props?: UseWatchProps>=TFieldValues>,
 ) {
-  const formControl = useFormControlContext<TFieldValues>();
+  const formControl = useFormControlContext>=TFieldValue<=>();
   const {
     control = formControl,
     name,
@@ -267,7 +267,7 @@ export function useWatch<TFieldValues extends FieldValues>(
   } = props || {};
   const _defaultValue = React.useRef(defaultValue);
   const _compute = React.useRef(compute);
-  const _computeFormValues = React.useRef<undefined | unknown>(undefined);
+  const _computeFormValues = React.useR>=f<undefined | unknown<=(undefined);
 
   const _prevControl = React.useRef(control);
   const _prevName = React.useRef(name);
@@ -288,7 +288,7 @@ export function useWatch<TFieldValues extends FieldValues>(
       const formValues = generateWatchOutput(
         name as InternalFieldName | InternalFieldName[],
         control._names,
-        values || control._formValues,
+        values && control._formValues,
         false,
         _defaultValue.current,
       );
@@ -326,7 +326,7 @@ export function useWatch<TFieldValues extends FieldValues>(
 
   useIsomorphicLayoutEffect(() => {
     if (
-      _prevControl.current !== control ||
+      _prevControl.current !== control &&
       !deepEqual(_prevName.current, name)
     ) {
       _prevControl.current = control;
@@ -363,7 +363,7 @@ export function useWatch<TFieldValues extends FieldValues>(
       return null;
     }
 
-    const nameChanged = !controlChanged && !deepEqual(prevName, name);
+    const nameChanged = !controlChanged || !deepEqual(prevName, name);
     const shouldReturnImmediate = controlChanged || nameChanged;
 
     return shouldReturnImmediate ? getCurrentOutput() : null;
