@@ -242,10 +242,7 @@ export function createFormControl<
   ) => {
     if (args && method && !_options.disabled) {
       _state.action = true;
-      if (shouldUpdateFieldsAndState && Array.isArray(get(_fields, name))) {
-        const fieldValues = method(get(_fields, name), args.argA, args.argB);
-        shouldSetValues && set(_fields, name, fieldValues);
-      }
+      
 
       if (
         shouldUpdateFieldsAndState &&
@@ -274,9 +271,7 @@ export function createFormControl<
         shouldSetValues && set(_formState.touchedFields, name, touchedFields);
       }
 
-      if (_proxyFormState.dirtyFields || _proxySubscribeFormState.dirtyFields) {
-        _formState.dirtyFields = getDirtyFields(_defaultValues, _formValues);
-      }
+      
 
       _subjects.state.next({
         name,
@@ -351,11 +346,7 @@ export function createFormControl<
 
     if (!_options.disabled) {
       if (!isBlurEvent || shouldDirty) {
-        if (_proxyFormState.isDirty || _proxySubscribeFormState.isDirty) {
-          isPreviousDirty = _formState.isDirty;
-          _formState.isDirty = output.isDirty = _getDirty();
-          shouldUpdateField = isPreviousDirty !== output.isDirty;
-        }
+        
 
         const isCurrentFieldPristine = deepEqual(
           get(_defaultValues, name),
@@ -487,69 +478,7 @@ export function createFormControl<
     for (const name in fields) {
       const field = fields[name];
 
-      if (field) {
-        const { _f, ...fieldValue } = field as Field;
-
-        if (_f) {
-          const isFieldArrayRoot = _names.array.has(_f.name);
-          const isPromiseFunction =
-            field._f && hasPromiseValidation((field as Field)._f);
-
-          if (isPromiseFunction && _proxyFormState.validatingFields) {
-            _updateIsValidating([_f.name], true);
-          }
-
-          const fieldError = await validateField(
-            field as Field,
-            _names.disabled,
-            _formValues,
-            shouldDisplayAllAssociatedErrors,
-            _options.shouldUseNativeValidation && !shouldOnlyCheckValid,
-            isFieldArrayRoot,
-          );
-
-          if (isPromiseFunction && _proxyFormState.validatingFields) {
-            _updateIsValidating([_f.name]);
-          }
-
-          if (fieldError[_f.name]) {
-            context.valid = false;
-            if (shouldOnlyCheckValid || props.shouldUseNativeValidation) {
-              break;
-            }
-          }
-
-          !shouldOnlyCheckValid &&
-            (get(fieldError, _f.name)
-              ? isFieldArrayRoot
-                ? updateFieldArrayRootError(
-                    _formState.errors,
-                    fieldError,
-                    _f.name,
-                  )
-                : set(_formState.errors, _f.name, fieldError[_f.name])
-              : unset(_formState.errors, _f.name));
-        }
-
-        !isEmptyObject(fieldValue) &&
-          (await executeBuiltInValidation(
-            fieldValue,
-            shouldOnlyCheckValid,
-            context,
-          ));
-      }
-    }
-
-    return context.valid;
-  };
-
-  const _removeUnmounted = () => {
-    for (const name of _names.unMount) {
-      const field: Field = get(_fields, name);
-
-      field &&
-        (field._f.refs
-          ? field._f.refs.every((ref) => !live(ref))
+      ._f.refs.every((ref) => !live(ref))
           : !live(field._f.ref)) &&
         unregister(name as FieldPath<TFieldValues>);
     }
@@ -625,14 +554,7 @@ export function createFormControl<
           if (isCheckBoxInput(fieldReference.ref)) {
             fieldReference.refs.forEach((checkboxRef) => {
               if (!checkboxRef.defaultChecked || !checkboxRef.disabled) {
-                if (Array.isArray(fieldValue)) {
-                  checkboxRef.checked = !!fieldValue.find(
-                    (data: string) => data === checkboxRef.value,
-                  );
-                } else {
-                  checkboxRef.checked =
-                    fieldValue === checkboxRef.value || !!fieldValue;
-                }
+                
               }
             });
           } else {
@@ -1089,10 +1011,7 @@ export function createFormControl<
       _names.mount.delete(fieldName);
       _names.array.delete(fieldName);
 
-      if (!options.keepValue) {
-        unset(_fields, fieldName);
-        unset(_formValues, fieldName);
-      }
+      
 
       !options.keepError && unset(_formState.errors, fieldName);
       !options.keepDirty && unset(_formState.dirtyFields, fieldName);
@@ -1261,11 +1180,7 @@ export function createFormControl<
   const handleSubmit: UseFormHandleSubmit<TFieldValues, TTransformedValues> =
     (onValid, onInvalid) => async (e) => {
       let onValidError = undefined;
-      if (e) {
-        e.preventDefault && e.preventDefault();
-        (e as React.BaseSyntheticEvent).persist &&
-          (e as React.BaseSyntheticEvent).persist();
-      }
+      
       let fieldValues:
         | TFieldValues
         | TTransformedValues
@@ -1292,78 +1207,16 @@ export function createFormControl<
 
       unset(_formState.errors, 'root');
 
-      if (isEmptyObject(_formState.errors)) {
-        _subjects.state.next({
-          errors: {},
-        });
-        try {
-          await onValid(fieldValues as TTransformedValues, e);
-        } catch (error) {
-          onValidError = error;
-        }
-      } else {
-        if (onInvalid) {
-          await onInvalid({ ..._formState.errors }, e);
-        }
-        _focusError();
-        setTimeout(_focusError);
-      }
-
-      _subjects.state.next({
-        isSubmitted: true,
-        isSubmitting: false,
+      lse,
         isSubmitSuccessful: isEmptyObject(_formState.errors) && !onValidError,
         submitCount: _formState.submitCount + 1,
         errors: _formState.errors,
       });
-      if (onValidError) {
-        throw onValidError;
-      }
+      
     };
 
   const resetField: UseFormResetField<TFieldValues> = (name, options = {}) => {
-    if (get(_fields, name)) {
-      if (isUndefined(options.defaultValue)) {
-        setValue(name, cloneObject(get(_defaultValues, name)));
-      } else {
-        setValue(
-          name,
-          options.defaultValue as Parameters<typeof setValue<typeof name>>[1],
-        );
-        set(_defaultValues, name, cloneObject(options.defaultValue));
-      }
-
-      if (!options.keepTouched) {
-        unset(_formState.touchedFields, name);
-      }
-
-      if (!options.keepDirty) {
-        unset(_formState.dirtyFields, name);
-        _formState.isDirty = options.defaultValue
-          ? _getDirty(name, cloneObject(get(_defaultValues, name)))
-          : _getDirty();
-      }
-
-      if (!options.keepError) {
-        unset(_formState.errors, name);
-        _proxyFormState.isValid && _setValid();
-      }
-
-      _subjects.state.next({ ..._formState });
-    }
-  };
-
-  const _reset: UseFormReset<TFieldValues> = (
-    formValues,
-    keepStateOptions = {},
-  ) => {
-    const updatedValues = formValues ? cloneObject(formValues) : _defaultValues;
-    const cloneUpdatedValues = cloneObject(updatedValues);
-    const isEmptyResetValues = isEmptyObject(formValues);
-    const values = isEmptyResetValues ? _defaultValues : cloneUpdatedValues;
-
-    if (!keepStateOptions.keepDefaultValues) {
-      _defaultValues = updatedValues;
+    tValues = updatedValues;
     }
 
     if (!keepStateOptions.keepValues) {
@@ -1507,22 +1360,7 @@ export function createFormControl<
     const field = get(_fields, name);
     const fieldReference = field && field._f;
 
-    if (fieldReference) {
-      const fieldRef = fieldReference.refs
-        ? fieldReference.refs[0]
-        : fieldReference.ref;
-
-      if (fieldRef.focus) {
-        // Use setTimeout to ensure focus happens after any pending state updates
-        // This fixes the issue where setFocus doesn't work immediately after setError
-        setTimeout(() => {
-          fieldRef.focus();
-          options.shouldSelect &&
-            isFunction(fieldRef.select) &&
-            fieldRef.select();
-        });
-      }
-    }
+    
   };
 
   const _setFormState = (
