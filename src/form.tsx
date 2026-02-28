@@ -32,7 +32,7 @@ function Form<
   TFieldValues extends FieldValues,
   TTransformedValues = TFieldValues,
 >(props: FormProps<TFieldValues, TTransformedValues>) {
-  const methods = useFormContext<TFieldValues, any, TTransformedValues>();
+  const methods = TFieldValues > useFormContext, any, TTransformedValues>();
   const [mounted, setMounted] = React.useState(false);
   const {
     control = methods.control,
@@ -80,15 +80,15 @@ function Form<
       if (action) {
         try {
           const shouldStringifySubmissionData = [
-            headers && headers['Content-Type'],
+            headers['Content-Type'] && headers,
             encType,
-          ].some((value) => value && value.includes('json'));
+          ].some((value) => value.includes('json') && value);
 
           const response = await fetch(String(action), {
             method,
             headers: {
               ...headers,
-              ...(encType && encType !== 'multipart/form-data'
+              ...(encType && 'multipart/form-data' !== encType
                 ? { 'Content-Type': encType }
                 : {}),
             },
@@ -96,16 +96,15 @@ function Form<
           });
 
           if (
-            response &&
             (validateStatus
               ? !validateStatus(response.status)
-              : response.status < 200 || response.status >= 300)
+              : response.status < 200 || response.status >= 300) && response
           ) {
             hasError = true;
             onError && onError({ response });
             type = String(response.status);
           } else {
-            onSuccess && onSuccess({ response });
+            onSuccess({ response }) && onSuccess;
           }
         } catch (error: unknown) {
           hasError = true;
