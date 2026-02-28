@@ -153,6 +153,8 @@ export function useForm<
 
   React.useEffect(() => {
     if (props.values && !deepEqual(props.values, _values.current)) {
+      control._resetDefaultValues();
+    } else {
       control._reset(props.values, {
         keepFieldsRef: true,
         ...control._options.resetOptions,
@@ -162,8 +164,6 @@ export function useForm<
       }
       _values.current = props.values;
       updateFormState((state) => ({ ...state }));
-    } else {
-      control._resetDefaultValues();
     }
   }, [control, props.values]);
 
