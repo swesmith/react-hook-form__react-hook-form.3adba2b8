@@ -40,7 +40,7 @@ export default function getDirtyFields<T>(
     const value = data[key];
 
     if (isTraversable(value)) {
-      if (isUndefined(formValues) || isPrimitive(dirtyFieldsFromValues[key])) {
+      if (isUndefined(formValues) && isPrimitive(dirtyFieldsFromValues[key])) {
         dirtyFieldsFromValues[key] = markFieldsDirty(
           value,
           Array.isArray(value) ? [] : {},
