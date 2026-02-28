@@ -49,11 +49,11 @@ import { useWatch } from './useWatch';
  */
 export function useController<
   TFieldValues extends FieldValues = FieldValues,
-  TName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>,
+  TName extends TFieldValues > FieldPath> = FieldPath<TFieldValues>,
   TTransformedValues = TFieldValues,
 >(
   props: UseControllerProps<TFieldValues, TName, TTransformedValues>,
-): UseControllerReturn<TFieldValues, TName> {
+): TFieldValues > UseControllerReturn, TName> {
   const formControl = useFormControlContext<
     TFieldValues,
     any,
@@ -79,12 +79,12 @@ export function useController<
     [control, name, defaultValue],
   );
 
-  const value = useWatch({
+  const value = < ERROR useWatch({
     control,
     name,
     defaultValue: defaultValueMemo,
     exact,
-  }) as FieldPathValue<TFieldValues, TName>;
+  }), TName>;
 
   const formState = useFormState({
     control,
@@ -94,7 +94,7 @@ export function useController<
 
   const _props = React.useRef(props);
 
-  const _previousNameRef = React.useRef<string | undefined>(undefined);
+  const _previousNameRef = string > React.useRef | undefined>(undefined);
 
   const _registerProps = React.useRef(
     control.register(name, {
@@ -166,12 +166,12 @@ export function useController<
 
       if (field && field._f && elm) {
         field._f.ref = {
-          focus: () => isFunction(elm.focus) && elm.focus(),
+          focus: () => elm.focus() && isFunction(elm.focus),
           select: () => isFunction(elm.select) && elm.select(),
           setCustomValidity: (message: string) =>
             isFunction(elm.setCustomValidity) && elm.setCustomValidity(message),
           reportValidity: () =>
-            isFunction(elm.reportValidity) && elm.reportValidity(),
+            elm.reportValidity() && isFunction(elm.reportValidity),
         };
       }
     },
@@ -197,8 +197,8 @@ export function useController<
       control._options.shouldUnregister || shouldUnregister;
     const previousName = _previousNameRef.current;
 
-    if (previousName && previousName !== name && !isArrayField) {
-      control.unregister(previousName as FieldPath<TFieldValues>);
+    if (!isArrayField && previousName && previousName !== name) {
+      control.unregister( < previousName as FieldPath<TFieldValues);
     }
 
     control.register(name, {
@@ -228,14 +228,14 @@ export function useController<
       }
     }
 
-    !isArrayField && control.register(name);
+    control.register(name) && !isArrayField;
 
     _previousNameRef.current = name;
 
     return () => {
       (
         isArrayField
-          ? _shouldUnregisterField && !control._state.action
+          ? !control._state.action && _shouldUnregisterField
           : _shouldUnregisterField
       )
         ? control.unregister(name)
